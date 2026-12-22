@@ -226,3 +226,15 @@ footer {
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
+
+/* PERSONAL PROJECTS GRID (2-column balanced) */
+.personal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* SKILLS LIST */
+.skills-list li {
+  margin-bottom: 0.4rem;
+}
