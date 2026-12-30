@@ -1,472 +1,513 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Vedang Kadam Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=2" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vedang Kadam — Systems &amp; Tools Programmer</title>
+  <style>
+    /* Bare-bones structural layout only for testing — theme styling comes next */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.55;
+      background: #ffffff;
+      color: #000000;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    hr {
+      margin: 2rem 0;
+    }
+
+    /* TOP PROFILE + ABOUT SPLIT */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .profile-col {
+      text-align: center;
+    }
+    .profile-pic {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 0.75rem;
+      border: 1px solid #999;
+    }
+    .profile-col h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.5rem;
+    }
+    .profile-role,
+    .profile-location {
+      margin: 0.2rem 0;
+      font-size: 0.95rem;
+    }
+    .profile-links {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem 0.75rem;
+    }
+    .about-col h2 {
+      margin-top: 0;
+    }
+
+    /* MAJOR PROJECTS: 2-COLUMN GRID (6 SLOTS) */
+    .major-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .project-card {
+      border: 1px solid #ccc;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card.wip {
+      border-style: dashed;
+    }
+    .thumb-wrap {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px dashed #999;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+      background: #f6f6f6;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #555;
+      padding: 1rem;
+      text-align: center;
+    }
+    .project-card h3 {
+      margin: 0 0 0.35rem;
+    }
+    .project-card p {
+      margin: 0 0 0.65rem;
+      font-size: 0.95rem;
+    }
+    .card-links {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      font-size: 0.92rem;
+    }
+
+    /* TECH TAGS (UNIFIED WITH PROJECT PAGES) */
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.4rem 0 0.5rem;
+    }
+    .tech-tag {
+      border: 1px solid #333;
+      padding: 0.1rem 0.45rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* MORE PROJECTS: COMPACT ROW LIST */
+    .more-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .more-table td {
+      border-bottom: 1px solid #ddd;
+      padding: 0.55rem 0.5rem;
+      vertical-align: middle;
+    }
+    .more-year {
+      width: 64px;
+      white-space: nowrap;
+      font-family: monospace;
+    }
+    .more-title {
+      font-weight: bold;
+    }
+    .more-tags .tech-tags {
+      margin: 0;
+    }
+    .more-links {
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* BACKGROUND: EXPERIENCE + EDUCATION */
+    .bg-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .bg-grid h3 {
+      margin: 0 0 0.2rem;
+    }
+    .meta-line {
+      margin: 0 0 0.5rem;
+      font-size: 0.9rem;
+      color: #444;
+    }
+    .bg-grid ul {
+      margin: 0.4rem 0 0 1.15rem;
+      padding: 0;
+    }
+    .edu-item {
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #444;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 720px) {
+      .hero-grid,
+      .major-grid,
+      .bg-grid {
+        grid-template-columns: 1fr;
+      }
+      .more-table,
+      .more-table tbody,
+      .more-table tr,
+      .more-table td {
+        display: block;
+        width: 100%;
+        text-align: left;
+      }
+      .more-table tr {
+        padding: 0.6rem 0;
+        border-bottom: 1px solid #ddd;
+      }
+      .more-table td {
+        border: 0;
+        padding: 0.15rem 0;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- HEADER / HERO -->
-  <header class="hero">
-    <img src="assets/profile.png" alt="Profile picture" class="profile-pic" />
-    <h1>Vedang Kadam</h1>
-    <p class="subtitle">Systems and Tools Programmer · C++</p>
-    <p class="focus"> Necessity drives innovation.
-    </p>
+  <!-- HERO: PROFILE LEFT + ABOUT & CORE STACK RIGHT -->
+  <header class="hero-grid">
+    <div class="profile-col">
+      <img src="assets/profile.png" alt="Vedang Kadam profile photo" class="profile-pic">
+      <h1>Vedang Kadam</h1>
+      <p class="profile-role">Systems &amp; Tools Programmer &middot; UE5 C++</p>
+      <p class="profile-location">UK &middot; Open to Relocation</p>
 
-    <div class="links">
-      <a href="https://github.com/nuo18" target="_blank">GitHub</a>
-      <a href="https://www.linkedin.com/in/nuo18/" target="_blank">LinkedIn</a>
-      <a href="https://www.youtube.com/@nuo18" target="_blank">YouTube</a>
-      <!-- <a href="https://nuo18.itch.io/" target="_blank">itch.io</a> -->
-      <!-- <a href="https://discordapp.com/users/nuo18" target="_blank">Discord</a> -->
-      <a href="assets/Vedang_Kadam_Resume.pdf" target="_blank">CV</a>
-      <!-- <a href="tutorials/">Tutorials</a> -->
+      <nav class="profile-links" aria-label="Primary links">
+        <a href="https://github.com/nuo18" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/nuo18/" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- Verify exact filename in assets/: CV-Programmer-VedangKadam.pdf or Vedang_Kadam_Resume.pdf -->
+        <a href="assets/CV-Programmer-VedangKadam.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <a href="mailto:YOUR_EMAIL_HERE">Email</a>
+      </nav>
+    </div>
+
+    <div class="about-col">
+      <h2>About</h2>
+      <!-- TODO: Replace placeholder bio below with your own copy -->
+      <p>
+        [Your custom About text goes here &mdash; 3&ndash;4 crisp lines covering First-Class (Hons) Games Development, UE5 C++ systems &amp; tools engineering, 23-person Tech Lead production experience, and Python automation at Bleezur.ai.]
+      </p>
+
+      <p><strong>Core Stack</strong></p>
+      <div class="tech-tags">
+        <span class="tech-tag">C++</span>
+        <span class="tech-tag">Unreal Engine 5</span>
+        <span class="tech-tag">C#</span>
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Git / Git LFS</span>
+        <span class="tech-tag">PCG</span>
+        <span class="tech-tag">Linux</span>
+      </div>
     </div>
   </header>
 
+  <hr>
+
   <main>
 
-    <!-- ABOUT -->
-    <section>
-      <h2>About Me</h2>
-      <p>
-          First-Class (Hons) Games Development graduate (Staffordshire University, 2026) specialising in C++, Unreal Engine 5, automation, and real-time systems engineering. 
-          Tech Lead for a 23-person UE5 production, experienced in software architecture, gameplay/AI systems, tools development, Git workflows, and cross-discipline integration from start to finish. 
-          Looking to work within an experienced games or software engineering team. Probably breaking open GTA VI right now. Open to work anywhere.
-      </p>
-    </section>
+    <!-- MAJOR PROJECTS (6 SLOTS — 2x3 STATIC THUMBNAIL GRID) -->
+    <section id="major-projects">
+      <h2>Major Projects</h2>
 
-<!-- GROUP PROJECTS -->
-    <section>
-      <h2>Group Projects</h2>
+      <div class="major-grid">
 
-      <!--Project 1-->
-      <div class="project">
-        <iframe
-          src="https://www.youtube.com/embed/DeBEx_d31W0"
-          title="Gameplay video"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-        <div class="project-info">
-          <h3>Dungeon Clash Collab Game</h3>
-          
-          <ul>
-            <li>Directed a <strong><em>23-person multidisciplinary</em></strong> team through the full development cycle.</li>
-            <li>Engineered core <strong><em>combat systems</em></strong>, hit stun, modular attacks, and dynamic cameras.</li>
-            <li>Administered <strong><em>GitHub workflows</em></strong>, system integration, debugging, and technical planning.</li>
-            <li>Iterated on <strong><em>game feel</em></strong> and responsiveness utilizing input buffering.</li>
-          </ul>
-
-          <a href="https://github.com/nuo18/collab_9" target="_blank">GitHub Repository</a>
-          <a href="https://www.youtube.com/watch?v=BH66WiEdHOg" target="_blank"> · Gameplay Video</a>
-          <a href="https://whaled-beach.itch.io/dungeon-clash" target="_blank"> · Itch.io</a>
-
+        <!-- 1. RESERVED SLOT: UE5 C++ / MCP EDITOR TOOL (IN PROGRESS) -->
+        <article class="project-card wip">
+          <div class="thumb-wrap">
+            <!-- Replace with <img src="assets/thumbs/mcp-tool.png" alt="..."> once ready -->
+            <div class="thumb-placeholder">[In Progress] UE5 C++ / MCP Editor Tool &mdash; Slot #1</div>
+          </div>
+          <h3>UE5 C++ / MCP Editor Tool <em>(In Progress)</em></h3>
+          <p>Native Unreal Engine 5 C++ editor plugin and MCP tooling integration currently in active development.</p>
           <div class="tech-tags">
-            <span class="tech-tag">2026</span>
-            <span class="tech-tag">Tech Lead</span>
-            <span class="tech-tag">Systems</span>
-            <span class="tech-tag">Physics</span>
             <span class="tech-tag">UE5</span>
-            <span class="tech-tag">Combat</span>
-            <span class="tech-tag">SCRUM</span>
-            <span class="tech-tag">Management</span>
-            <span class="tech-tag">Git</span>
-            <span class="tech-tag">Planning</span>
             <span class="tech-tag">C++</span>
+            <span class="tech-tag">MCP</span>
+            <span class="tech-tag">Editor Tools</span>
           </div>
-        </div>
-      </div>
+          <div class="card-links">
+            <span>Breakdown coming soon</span>
+          </div>
+        </article>
 
-      <br>
-
-      <!--Project 2-->
-      <div class="project">
-        <iframe
-          src="https://www.youtube.com/embed/HWLe0EJ-NH0"
-          title="Gameplay video"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-        <div class="project-info">
-          <h3>Leviathan's Gauntlet Collab Game</h3>
-          
-          <ul>
-            <li>Engineered physics-driven <strong><em>ship movement</em></strong>, realistic turning, and tilt mechanics.</li>
-            <li>Implemented <strong><em>sprint/boost mechanics</em></strong> to enhance pacing and player responsiveness.</li>
-            <li>Optimized <strong><em>steering and control systems</em></strong> for intuitive navigation in a rogue-like setting.</li>
-            <li>Collaborated across disciplines to refine <strong><em>game feel</em></strong> and balance.</li>
-          </ul>
-
-          <a href="https://github.com/JackSlaski/Collab-Group-18-Game" target="_blank">GitHub Repository</a>
-          <a href="https://www.youtube.com/watch?v=HWLe0EJ-NH0" target="_blank"> · Gameplay Video</a>
-
+        <!-- 2. UE5 C++ DDA & TELEMETRY SYSTEMS STUDY -->
+        <article class="project-card">
+          <a href="projects/ue5-cpp-dda-telemetry.html" class="thumb-wrap">
+            <img src="assets/thumbs/dda-telemetry.png" alt="UE5 C++ DDA and Telemetry Systems Study thumbnail">
+          </a>
+          <h3><a href="projects/ue5-cpp-dda-telemetry.html">DDA &amp; Telemetry Systems Study</a></h3>
+          <p>UE5.6 C++ twin-stick testbed and telemetry logger proving between-run DDA cuts clear-time variance by 56% (n = 16, First-Class).</p>
           <div class="tech-tags">
-            <span class="tech-tag">2025</span>
+            <span class="tech-tag">UE5.6</span>
+            <span class="tech-tag">C++</span>
+            <span class="tech-tag">DDA</span>
+            <span class="tech-tag">Telemetry</span>
+          </div>
+          <div class="card-links">
+            <a href="projects/ue5-cpp-dda-telemetry.html">Breakdown</a> &middot;
+            <a href="#TODO-ADD-DDA-GITHUB">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 3. DUNGEON CLASH -->
+        <article class="project-card">
+          <a href="projects/dungeon-clash.html" class="thumb-wrap">
+            <img src="assets/thumbs/dungeon-clash.png" alt="Dungeon Clash 2.5D Platform Fighter thumbnail">
+          </a>
+          <h3><a href="projects/dungeon-clash.html">Dungeon Clash</a></h3>
+          <p>Tech Lead for a 23-person UE5 platform fighter &mdash; Git LFS pipeline, deterministic knockback, Anim-Notify buffering, and n = 46 playtest iteration.</p>
+          <div class="tech-tags">
             <span class="tech-tag">UE5</span>
-            <span class="tech-tag">Associate Tech Lead</span>
-            <span class="tech-tag">Physics</span>
-            <span class="tech-tag">Gameplay Systems</span>
-            <span class="tech-tag">Rogue-like</span>
+            <span class="tech-tag">Blueprints</span>
+            <span class="tech-tag">Combat Systems</span>
+            <span class="tech-tag">Git LFS</span>
+          </div>
+          <div class="card-links">
+            <a href="projects/dungeon-clash.html">Breakdown</a> &middot;
+            <a href="https://github.com/nuo18/collab_9" target="_blank" rel="noopener">GitHub</a> &middot;
+            <a href="https://whaled-beach.itch.io/dungeon-clash" target="_blank" rel="noopener">Itch.io</a>
+          </div>
+        </article>
+
+        <!-- 4. UE5 C++ FPS GAMEPLAY FRAMEWORK -->
+        <article class="project-card">
+          <a href="projects/ue5-cpp-fps-framework.html" class="thumb-wrap">
+            <img src="assets/thumbs/cpp-fps.png" alt="UE5 C++ FPS Gameplay Framework thumbnail">
+          </a>
+          <h3><a href="projects/ue5-cpp-fps-framework.html">UE5 C++ FPS Gameplay Framework</a></h3>
+          <p>Pure C++ gameplay architecture with decoupled <code>IInputable</code> Enhanced Input, designer-safe <code>UPROPERTY</code> APIs, and Behavior Tree AI.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">UE5</span>
+            <span class="tech-tag">C++</span>
+            <span class="tech-tag">Interfaces</span>
+            <span class="tech-tag">Behavior Trees</span>
+          </div>
+          <div class="card-links">
+            <a href="projects/ue5-cpp-fps-framework.html">Breakdown</a> &middot;
+            <a href="#TODO-ADD-FPS-GITHUB">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 5. PCG SPACE CREATOR -->
+        <article class="project-card">
+          <a href="projects/pcg-space-creator.html" class="thumb-wrap">
+            <img src="assets/thumbs/pcg-space.png" alt="PCG Space Creator UE5 Editor Toolset thumbnail">
+          </a>
+          <h3><a href="projects/pcg-space-creator.html">PCG Space Creator</a></h3>
+          <p>7 modular UE5 editor tools (~200 exposed parameters) for planets, spline asteroid belts, Niagara galaxies, and a 19-case QA matrix.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">UE5</span>
+            <span class="tech-tag">PCG</span>
+            <span class="tech-tag">Blueprints</span>
+            <span class="tech-tag">Tools</span>
+          </div>
+          <div class="card-links">
+            <a href="projects/pcg-space-creator.html">Breakdown</a> &middot;
+            <a href="https://github.com/nuo18/PCG_Year3" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 6. GAME AI FRAMEWORK -->
+        <article class="project-card">
+          <a href="projects/game-ai-framework.html" class="thumb-wrap">
+            <img src="assets/thumbs/game-ai.png" alt="Game AI Framework Unity C# thumbnail">
+          </a>
+          <h3><a href="projects/game-ai-framework.html">Game AI Framework</a></h3>
+          <p>From-scratch Unity C# testbed (100% grade) with custom 2D vector math, 9 steering behaviors, Dijkstra/A*/JPS grid search, and priority FSM.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Unity</span>
+            <span class="tech-tag">C#</span>
+            <span class="tech-tag">Steering</span>
+            <span class="tech-tag">Pathfinding</span>
+          </div>
+          <div class="card-links">
+            <a href="projects/game-ai-framework.html">Breakdown</a> &middot;
+            <a href="#TODO-ADD-AI-GITHUB">GitHub</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- MORE PROJECTS & OPEN-SOURCE TOOLS (COMPACT SCALABLE ROW LIST) -->
+    <section id="more-projects">
+      <h2>More Projects &amp; Tools</h2>
+
+      <table class="more-table">
+        <tbody>
+          <tr>
+            <td class="more-year">2025</td>
+            <td class="more-title"><a href="projects/rhythm-drift.html">Rhythm Drift</a></td>
+            <td class="more-tags">
+              <div class="tech-tags">
+                <span class="tech-tag">UE5</span>
+                <span class="tech-tag">PCG</span>
+                <span class="tech-tag">UMG</span>
+              </div>
+            </td>
+            <td class="more-links">
+              <a href="projects/rhythm-drift.html">Breakdown</a> &middot;
+              <a href="#TODO-ADD-RHYTHM-GITHUB">GitHub</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="more-year">2025</td>
+            <td class="more-title"><a href="projects/leviathans-gauntlet.html">Leviathan&rsquo;s Gauntlet</a></td>
+            <td class="more-tags">
+              <div class="tech-tags">
+                <span class="tech-tag">UE5</span>
+                <span class="tech-tag">Blueprints</span>
+                <span class="tech-tag">Gameplay</span>
+              </div>
+            </td>
+            <td class="more-links">
+              <a href="projects/leviathans-gauntlet.html">Breakdown</a> &middot;
+              <a href="https://github.com/JackSlaski/Collab-Group-18-Game" target="_blank" rel="noopener">GitHub</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="more-year">2025</td>
+            <td class="more-title"><a href="projects/vr-arcade.html">VR Arcade Experience</a></td>
+            <td class="more-tags">
+              <div class="tech-tags">
+                <span class="tech-tag">UE5</span>
+                <span class="tech-tag">OpenXR</span>
+                <span class="tech-tag">VR</span>
+              </div>
+            </td>
+            <td class="more-links">
+              <a href="projects/vr-arcade.html">Breakdown</a> &middot;
+              <a href="https://github.com/nuo18/Year2_ES_VR" target="_blank" rel="noopener">GitHub</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="more-year">OSS</td>
+            <td class="more-title"><a href="https://github.com/nuo18/continue-chess" target="_blank" rel="noopener">Continue Chess</a></td>
+            <td class="more-tags">
+              <div class="tech-tags">
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Chrome Ext</span>
+                <span class="tech-tag">Tools</span>
+              </div>
+            </td>
+            <td class="more-links">
+              <a href="https://github.com/nuo18/continue-chess" target="_blank" rel="noopener">GitHub</a> &middot;
+              <a href="https://www.youtube.com/watch?v=BeJwIAUQkSU" target="_blank" rel="noopener">Demo</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="more-year">OSS</td>
+            <td class="more-title"><a href="https://github.com/nuo18/plainwidgets" target="_blank" rel="noopener">PlainWidgets</a></td>
+            <td class="more-tags">
+              <div class="tech-tags">
+                <span class="tech-tag">KDE Plasma 6</span>
+                <span class="tech-tag">QML / Qt6</span>
+                <span class="tech-tag">Linux</span>
+              </div>
+            </td>
+            <td class="more-links">
+              <a href="https://github.com/nuo18/plainwidgets" target="_blank" rel="noopener">GitHub</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <!-- BACKGROUND: EXPERIENCE + EDUCATION -->
+    <section id="background">
+      <h2>Experience &amp; Education</h2>
+
+      <div class="bg-grid">
+        <div>
+          <h3>Software Intern &mdash; Bleezur.ai</h3>
+          <p class="meta-line">April 2023 &ndash; September 2023 &middot; Karlsruhe, Germany</p>
+          <ul>
+            <li>Automated repetitive client-data workflows in Python, saving the engineering team ~10 hours per week.</li>
+            <li>Built Python web-scraping pipelines that increased data collection efficiency by 30%.</li>
+            <li>Integrated multi-platform client APIs (Google, LinkedIn, Meta, Twitter, Yahoo) alongside senior developers.</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="edu-item">
+            <h3>BSc (Hons) Games Development</h3>
+            <p class="meta-line">Staffordshire University &middot; 2023 &ndash; 2026 &middot; First-Class (Hons)</p>
+          </div>
+
+          <div class="edu-item">
+            <h3>International Baccalaureate Diploma</h3>
+            <p class="meta-line">St. Andrews International School Bangkok &middot; 2021 &ndash; 2023</p>
           </div>
         </div>
       </div>
-
-      <br>
-
-    </section>
-
-    <!-- COURSEWORK PROJECTS -->
-    <section>
-      <h2>Coursework Projects</h2>
-
-      <div class="coursework-grid">
-
-        <!-- Card 1: PCG Space Creator -->
-        <div class="coursework-card">
-          <iframe
-            src="https://www.youtube.com/embed/iVZpRfrt66Q"
-            title="PCG Space Creator gameplay"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-          <div class="project-info">
-            <h3>PCG Space Creator</h3>
-
-            <!-- Description without bullets -->
-            <div class="project-desc">
-              <p>Generated cinematic, gameplay-ready space environments procedurally.</p>
-              <p>Created modular systems for planets, asteroid belts, dynamic lighting, and black holes.</p>
-              <p>Enabled full real-time editability directly within the Level Editor.</p>
-            </div>
-            
-            <a href="https://github.com/nuo18/PCG_Year3" target="_blank">GitHub Repository</a>
-
-            <!-- New Tag Layout -->
-            <div class="tech-tags">
-              <span class="tech-tag">UE5</span>
-              <span class="tech-tag">HLSL</span>
-              <span class="tech-tag">PCG</span>
-              <span class="tech-tag">Tool</span>
-              <span class="tech-tag">Tech Art</span>
-              <span class="tech-tag">Optimization</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2: Stylized VFX -->
-        <div class="coursework-card">
-          <iframe
-            src="https://www.youtube.com/embed/Fu3d7VTVue4"
-            title="Stylized VFX using Niagara Systems"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-          <div class="project-info">
-            <h3>Stylized VFX</h3>
-            
-            <!-- Description without bullets -->
-            <div class="project-desc">
-              <p>Designed 6 combat effect sets inspired by Flash animations.</p>
-              <p>Implemented abilities including Groundstrikes, Dashes, Projectiles, Beams, and Power-ups.</p>
-              <p>Enhanced gameplay feedback and overall player combat experience.</p>
-            </div>
-            
-            <a href="https://github.com/nuo18/VFX_Year2" target="_blank">GitHub Repository</a>
-
-            <!-- Tech Tags -->
-            <div class="tech-tags">
-              <span class="tech-tag">UE5</span>
-              <span class="tech-tag">Niagara</span>
-              <span class="tech-tag">VFX</span>
-              <span class="tech-tag">Tech Art</span>
-              <span class="tech-tag">Stylized</span>
-              <span class="tech-tag">Blueprints</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3: Procedural Village Gen Tool -->
-        <div class="coursework-card">
-          <iframe
-            src="https://www.youtube.com/embed/JP3QOM-QkmI"
-            title="Procedural Village Generation Tool"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-          <div class="project-info">
-            <h3>Procedural Village Gen</h3>
-            
-            <!-- Description without bullets -->
-            <div class="project-desc">
-              <p>Generated dynamic environments directly within the Level Editor.</p>
-              <p>Engineered modular controls for roads, terrain shaping, foliage, and prop placement.</p>
-              <p>Enabled fast and real-time design iterations for level designers.</p>
-            </div>
-            
-            <a href="https://github.com/nuo18/ToolsDev_AI" target="_blank">GitHub Repository</a>
-
-            <!-- Tech Tags -->
-            <div class="tech-tags">
-              <span class="tech-tag">UE5</span>
-              <span class="tech-tag">PCG</span>
-              <span class="tech-tag">Tool Dev</span>
-              <span class="tech-tag">Blueprints</span>
-              <span class="tech-tag">Tech Art</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4: VR Arcade Experience -->
-        <div class="coursework-card">
-          <iframe
-            src="https://www.youtube.com/embed/Yp9Wn0DD7_w"
-            title="VR Arcade Experience"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-          <div class="project-info">
-            <h3>Arcade Experience</h3>
-            
-            <!-- Description without bullets -->
-            <div class="project-desc">
-              <p>Built an interactive VR environment featuring multiple playable arcade machines.</p>
-              <p>Implemented a unified coin-based economy to seamlessly manage game states across all machines.</p>
-              <p>Programmed physics-driven mini-games including basketball, air hockey, slots, and a claw machine.</p>
-            </div>
-            
-            <a href="https://github.com/nuo18/Year2_ES_VR" target="_blank">GitHub Repository</a>
-
-            <!-- Tech Tags -->
-            <div class="tech-tags">
-              <span class="tech-tag">UE5</span>
-              <span class="tech-tag">VR</span>
-              <span class="tech-tag">Systems</span>
-              <span class="tech-tag">Physics</span>
-              <span class="tech-tag">C++</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 5: Local Multiplayer Game -->
-        <div class="coursework-card">
-          <iframe
-            src="https://www.youtube.com/embed/EGMF22NU1jY"
-            title="Local Multiplayer Game"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-          <div class="project-info">
-            <h3>Couch Fighters</h3>
-            
-            <!-- Description without bullets -->
-            <div class="project-desc">
-              <p>Developed a fast-paced, 4-player local competitive loop.</p>
-              <p>Programmed core mechanics including knockback physics, coin collection, and a dynamic shared camera.</p>
-              <p>Designed a modular GameMode to easily integrate new rulesets, round progression, and music systems.</p>
-            </div>
-            
-            <a href="https://github.com/nuo18/Couch_Fighters" target="_blank">GitHub Repository</a>
-
-            <!-- Tech Tags -->
-            <div class="tech-tags">
-              <span class="tech-tag">UE5</span>
-              <span class="tech-tag">Multiplayer</span>
-              <span class="tech-tag">Gameplay</span>
-              <span class="tech-tag">Systems</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 6: Game AI Steering & Pathfinding -->
-        <div class="coursework-card">
-          <iframe
-            src="https://www.youtube.com/embed/qSv6OitvH4s"
-            title="Game AI Steering & Pathfinding"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-          <div class="project-info">
-            <h3>Steering & Pathfinding</h3>
-            
-            <!-- Description without bullets -->
-            <div class="project-desc">
-              <p>Developed a system featuring 9 distinct steering behaviors like evasion and group movement.</p>
-              <p>Implemented and benchmarked Dijkstra, A*, and Jump Point Search for optimal grid navigation.</p>
-              <p>Optimized spatial reasoning and algorithmic performance for mass entity simulations.</p>
-            </div>
-            
-            <a href="https://www.youtube.com/embed/FWeBi40s8GY" target="_blank">Video Showcase</a>
-
-            <!-- Tech Tags -->
-            <div class="tech-tags">
-              <span class="tech-tag">Unity</span>
-              <span class="tech-tag">C#</span>
-              <span class="tech-tag">AI</span>
-              <span class="tech-tag">Algorithms</span>
-              <span class="tech-tag">Optimization</span>
-              <span class="tech-tag">Systems</span>
-            </div>
-          </div>
-        </div>
-
-      </div> <!-- End of coursework-grid -->
-    </section>
-
-    <!-- PERSONAL PROJECTS -->
-    <section>
-      <h2>Personal Projects</h2>
-
-      <div class="coursework-grid">
-
-        <!-- Card 1: Continue Chess -->
-        <div class="coursework-card">
-          <iframe
-            src="https://www.youtube.com/embed/BeJwIAUQkSU"
-            title="Continue Chess Demo"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-          <div class="project-info">
-            <h3>Continue Chess</h3>
-
-            <div class="project-desc">
-              <p>Built a free, open-source Chromium extension to continue and practice endgames after opponents resign on Chess.com.</p>
-              <p>Integrated chess.js to hand off completed game states against Maia or Stockfish, plus one-click analysis on Lichess.</p>
-              <p>Designed with a zero-tracking, privacy-first architecture requiring no login, signup, or data collection.</p>
-            </div>
-
-            <a href="https://github.com/nuo18/continue-chess" target="_blank">GitHub Repository</a>
-            <a href="https://www.youtube.com/watch?v=BeJwIAUQkSU" target="_blank"> · Demo Video</a>
-
-            <div class="tech-tags">
-              <span class="tech-tag">Js</span>
-              <span class="tech-tag">Open Source</span>
-              <span class="tech-tag">Tools</span>
-              <span class="tech-tag">Chess</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2: plainwidgets (KDE Plasma 6) -->
-        <div class="coursework-card">
-          <button
-            type="button"
-            class="project-image-btn"
-            data-lightbox-src="assets/plainwidgets.png"
-            data-lightbox-alt="plainwidgets — minimalist KDE Plasma 6 widget suite"
-            aria-label="Open plainwidgets screenshot in a larger view">
-            <img
-              src="assets/plainwidgets.png"
-              alt="plainwidgets — minimalist KDE Plasma 6 widget suite"
-              class="project-thumb" />
-            <span class="zoom-hint" aria-hidden="true">Click to enlarge</span>
-          </button>
-
-          <div class="project-info">
-            <h3>plainwidgets</h3>
-
-            <div class="project-desc">
-              <p>Built a minimalist, open-source KDE Plasma 6 desktop widget suite using QML, Qt6, and standard XML config bindings.</p>
-              <p>Includes <strong>Plaingoals</strong> for deadlines, daily pace, and sessions, plus <strong>Plaintimer</strong> with Pomodoro presets and KDE alarms.</p>
-              <p>Features <strong>Plainfinance</strong>, a stock ticker using Finnhub and Frankfurter with range bars, names, and FX rates.</p>
-            </div>
-
-            <a href="https://github.com/nuo18/plainwidgets" target="_blank">GitHub Repository</a>
-
-            <div class="tech-tags">
-              <span class="tech-tag">KDE Widget</span>
-              <span class="tech-tag">QML</span>
-              <span class="tech-tag">Linux</span>
-              <span class="tech-tag">Tools</span>
-            </div>
-          </div>
-        </div>
-
-      </div> <!-- End of coursework-grid -->
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section>
-      <h2>Experience</h2>
-
-      <div class="experience">
-        <h3>Software Intern - Bleezur.ai</h3>
-        <p class="tech">April 2023 - September 2023 (Karlsruhe, Germany)</p>
-        <ul>
-          <li>Collaborated with senior-level developers to design a software that automates the retrieval of client information using APIs from several
-different applications.</li>
-          <li>Automated repetitive tasks and workflows using Python scripting, saving the team an average of 10 hours per week.</li>
-          <li>Developed web scraping scripts using Python to gather data from various websites, resulting in a 30% increase in data collection efficiency.</li>
-          <li>Utilized several different APIs such as those of Google, Facebook, LinkedIn, Instagram, Twitter, and Yahoo.</li>
-        </ul>
-      </div>
-
-      <br>
-
-      <!-- Second internship -->
-       <div class="experience">
-       <h3>Graphic Design Intern - Poddar Foundation</h3>
-        <p class="tech">June 2022 - August 2022, (Mumbai, India)</p>
-        <ul>
-          <li>Created compelling visual content for an NGO's mental health awareness campaign, such as posters and pamphlets, reaching over 50,000
-individuals and contributing to a 30% increase in event participation and community engagement.</li>
-          <li>Developed engaging social media content using Adobe Creative Suite, for the NGO's mental health awareness initiative, resulting in a
-significant uptick in online engagement and a 40% increase in followership within three months.</li>
-        </ul>
-        </div>
-
-    </section>
-
-    <!-- SKILLS -->
-    <section>
-      <h2>Skills</h2>
-      <ul class="skills-list">
-        <li><strong>Languages:</strong> C++, Python, C#, Java, HLSL, Lua</li>
-        <li><strong>Engines &amp; Tools:</strong> Unreal Engine 5, Unity, Godot, Git / GitHub, Linux, PCG / PCGEx, Niagara</li>
-        <li><strong>Engineering &amp; Systems:</strong> Systems Programming, Tools Development, Automation, VR, Agile / SCRUM</li>
-        <li><strong>Design &amp; Creative:</strong> Technical Art / VFX, Graphic Design, Music</li>
-      </ul>
-    </section>
-
-    <!-- EDUCATION -->
-    <section>
-      <h2>Education</h2>
-      <h3>BSc (HONS) Games Development</h3>
-      <p>
-        Staffordshire University · 2023 - 2026
-      </p>
-      <br>
-      <h3>International Baccalaureate Diploma Programme</h3>
-      <p>
-        St. Andrews International School Bangkok · 2021 - 2023
-      </p>
     </section>
 
   </main>
 
+  <hr>
+
   <footer>
-    <p>© nuo18 · Portfolio</p>
+    <p>&copy; nuo18 &middot; portfolio</p>
   </footer>
 
-  <!-- IMAGE LIGHTBOX -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image preview">
-    <button type="button" class="lightbox-close" aria-label="Close image preview">&times;</button>
-    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
-  </div>
-
-  <script src="script.js?v=2"></script>
 </body>
 </html>

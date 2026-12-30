@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UE5 C++ FPS Gameplay Framework — Technical Breakdown</title>
+  <style>
+    /* Bare-bones layout only for testing — theme styling comes later */
+    body {
+      max-width: 820px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.55;
+      background: #ffffff;
+      color: #000000;
+    }
+    img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+    figure {
+      margin: 1rem 0 1.5rem;
+      padding: 0.75rem;
+      border: 1px dashed #999;
+    }
+    figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.45rem 0.5rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.75rem 0 1.25rem;
+    }
+    .tech-tag {
+      border: 1px solid #333;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .media-grid figure {
+      margin: 0;
+    }
+    details {
+      border: 1px solid #999;
+      padding: 0.65rem 0.85rem;
+      margin: 1.25rem 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    hr {
+      margin: 1.75rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <p><a href="../index.html">&larr; Back to Portfolio</a></p>
+  </nav>
+
+  <!-- 1. HEADER & SHOWCASE -->
+  <header>
+    <h1>UE5 C++ FPS Gameplay Framework</h1>
+    <p>
+      Pure C++ first-person gameplay architecture built around strict class decoupling, Enhanced Input interfaces, designer-safe <code>UPROPERTY</code> exposure, and Blackboard-driven enemy AI.
+    </p>
+
+    <ul>
+      <li><strong>Links:</strong>
+        <a href="#TODO-ADD-GITHUB-LINK">GitHub Repository (Add Link)</a> |
+        <a href="#TODO-ADD-VIDEO-LINK">Mechanic Walkthrough Video (Add Link)</a>
+      </li>
+      <li><strong>Role:</strong> Solo Developer</li>
+      <li><strong>Timeline:</strong> 8 Weeks</li>
+    </ul>
+
+    <div class="tech-tags">
+      <span class="tech-tag">UE5</span>
+      <span class="tech-tag">C++</span>
+      <span class="tech-tag">Enhanced Input</span>
+      <span class="tech-tag">Interfaces</span>
+      <span class="tech-tag">Behavior Trees</span>
+      <span class="tech-tag">Systems</span>
+    </div>
+
+    <figure>
+      <!-- Replace VIDEO_ID with your unlisted/public "UE5 C++ Game Year 2" YouTube video ID -->
+      <iframe
+        src="https://www.youtube.com/embed/VIDEO_ID"
+        title="UE5 C++ FPS Gameplay Framework Walkthrough"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+      <figcaption>Gameplay &amp; mechanic walkthrough video (&ldquo;UE5 C++ Game Year 2&rdquo; &mdash; replace <code>VIDEO_ID</code>).</figcaption>
+    </figure>
+  </header>
+
+  <hr>
+
+  <main>
+
+    <!-- 2. SYSTEMS & TOOLS -->
+    <section id="systems-tools">
+      <h2>Systems &amp; Tools</h2>
+
+      <h3>1. Communication Hierarchy &amp; Decoupled Input (<code>IInputable</code>)</h3>
+      <p><strong>Problem:</strong> Direct casting between <code>PlayerController</code>, <code>Pawn</code>, <code>AIController</code>, and HUD creates circular dependencies and locks input to a single character class.</p>
+      <ul>
+        <li>Mapped all actions (<code>IA_Move</code>, <code>IA_Look</code>, <code>IA_Jump</code>, <code>IA_Fire</code>, <code>IA_Dash</code>, <code>IA_Crouch</code>, <code>IA_Reload</code>, <code>IA_Debug</code>) inside <code>IMC_Default</code> bound to <code>APC_FPS</code>.</li>
+        <li>Routed commands through an <code>IInputable</code> C++ interface (<code>BlueprintNativeEvent</code>) overridden in <code>AP_FPS::_Implementation</code> so vehicles or alternate pawns can reuse the same controller; drove HUD score updates via <code>TargetComponent</code> &rarr; <code>GameRule_Target</code> events with zero Tick polling.</li>
+      </ul>
+      <pre><code>// IInputable.h — Decoupled C++ input interface (also overridable in BP)
+UFUNCTION(BlueprintNativeEvent, BlueprintCallable)
+void Input_Move(FVector2D Value);
+
+UFUNCTION(BlueprintNativeEvent, BlueprintCallable)
+void Input_DashPressed();
+// [TODO: Pair with AP_FPS::Input_DashPressed_Implementation() straight from repo]</code></pre>
+      <div class="media-grid">
+        <figure>
+          <img src="../assets/cpp-fps/diagram1-input-to-action-flow.png" alt="Excalidraw Input to Action Flow Diagram">
+          <figcaption>Input-to-Action pipeline (<code>cppforengines.pdf</code> p. 10).</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/cpp-fps/diagram2-system-communication-hierarchy.png" alt="Excalidraw Full System Communication Hierarchy">
+          <figcaption>Full system communication hierarchy (<code>cppforengines.pdf</code> p. 13).</figcaption>
+        </figure>
+      </div>
+
+      <h3>2. Designer-Safe C++ Exposure (<code>UPROPERTY</code> / <code>UFUNCTION</code>)</h3>
+      <p><strong>Problem:</strong> Exposing raw pointers or unrestricted properties lets designers break structural references when tuning weapons and movement.</p>
+      <ul>
+        <li>Used modern UE5 tracked pointers (<code>TObjectPtr</code>, <code>TSubclassOf</code>) and locked fixed components like <code>_WeaponAttachPoint</code> to <code>VisibleDefaultsOnly, BlueprintReadOnly</code>.</li>
+        <li>Grouped swappable classes (<code>TSubclassOf&lt;AWeapon_Base&gt; _DefaultWeapon</code>) and movement parameters (<code>DashDistance</code>, <code>DashCooldown</code>, <code>DashDuration</code>, <code>CrouchSpeedMultiplier</code>) under clean <code>Category</code> tags with <code>EditAnywhere, BlueprintReadWrite</code>.</li>
+      </ul>
+      <figure>
+        <img src="../assets/cpp-fps/image1-uproperty-rider-snippet.png" alt="Rider C++ UPROPERTY, TObjectPtr, and TSubclassOf setup">
+        <figcaption>C++ header exposure using <code>TObjectPtr</code>, <code>TSubclassOf</code>, and restrictive specifiers (<code>cppforengines.pdf</code> p. 5).</figcaption>
+      </figure>
+
+      <h3>3. Interface-Gated Collisions, Projectiles &amp; Enemy AI</h3>
+      <p><strong>Problem:</strong> Stray environment collisions or enemies must not consume player pickups, and patrol AI needs instant interruptibility on sight acquisition.</p>
+      <ul>
+        <li>Handled <code>OnComponentHit</code> in C++ across <code>APickup</code> (gating <code>onPickUp()</code> with <code>DoesImplementInterface(..., UInteractable::StaticClass())</code>) and <code>AProjectile</code> (<code>UGameplayStatics::ApplyDamage</code> + physics velocity impulses).</li>
+        <li>Built Blackboard Behavior Tree <code>BB_EnemyAI</code> under a root Selector with <code>Aborts Both</code> decorators on <code>CanSeePlayer</code>, switching immediately between Patrol (<code>FindRandomLocation &rarr; MoveTo &rarr; Wait 1.0s</code>) and <code>ChasePlayer</code> (<code>FindPlayerLocation &rarr; GoToPlayer &rarr; ShootAtPlayer</code>).</li>
+      </ul>
+      <figure>
+        <img src="../assets/cpp-fps/image2-behavior-tree-bb-enemyai.png" alt="Behavior Tree Graph BB_EnemyAI">
+        <figcaption><code>BB_EnemyAI</code> Blackboard Behavior Tree with <code>Aborts Both</code> patrol interruption (<code>cppforengines.pdf</code> p. 18).</figcaption>
+      </figure>
+      <figure>
+        <video controls loop muted playsinline>
+          <source src="../assets/cpp-fps/clip1-enemy-ai-abort-chase.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+        <figcaption>Enemy AI spotting player, aborting patrol via <code>Aborts Both</code>, chasing, and firing.</figcaption>
+      </figure>
+    </section>
+
+    <hr>
+
+    <!-- 3. TESTING & QA -->
+    <section id="testing-qa">
+      <h2>Testing &amp; Verification</h2>
+      <ul>
+        <li><strong>Interface Filtering:</strong> Verified via runtime hit tests that non-<code>UInteractable</code> actors (enemies, static geometry, stray projectiles) cannot trigger pickup consumption.</li>
+        <li><strong>AI State Interruption:</strong> Validated <code>Aborts Both</code> decorator transitions cleanly interrupt mid-patrol movement on sight detection and resume patrol on target loss.</li>
+        <li><strong>Reflection &amp; Serialization Defect Caught:</strong> Implemented <code>USavingGame</code> with <code>SaveGameToSlot</code> / <code>LoadGameFromSlot</code> and caught missing persistence on primitive ammo/health fields caused by omitted <code>UPROPERTY()</code> macros&mdash;reinforcing how UE&rsquo;s reflection system governs both GC and disk serialization.</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <!-- 4. WHAT I'D REFACTOR -->
+    <section id="refactor">
+      <h2>What I&rsquo;d Refactor</h2>
+      <ol>
+        <li><strong><code>USaveGame</code> Reflection Audit:</strong> Enforce <code>UPROPERTY()</code> coverage across all serialized save fields and add automated save/load round-trip checks.</li>
+        <li><strong>Projectile Object Pooling:</strong> Replace per-impact <code>Destroy()</code> calls with a pre-allocated projectile pool to eliminate repeated <code>UObject</code> allocation and GC spikes.</li>
+        <li><strong>Companion Editor Tooling:</strong> Pair the runtime C++ framework with custom Slate editor utilities for weapon/AI debugging (directly motivating my follow-up native UE5 C++ Editor Plugin).</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <hr>
+
+  <footer>
+    <p><a href="../index.html">&larr; Back to Portfolio</a></p>
+  </footer>
+
+</body>
+</html>

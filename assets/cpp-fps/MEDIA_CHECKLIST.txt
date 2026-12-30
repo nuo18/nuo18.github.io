@@ -1,0 +1,16 @@
+UE5 C++ FPS GAMEPLAY FRAMEWORK — ASSET CHECKLIST
+Folder: assets/cpp-fps/
+
+IMAGES / DIAGRAMS (4):
+1. diagram1-input-to-action-flow.png         -> Existing Excalidraw diagram: Input to Action Flow (cppforengines.pdf p. 10)
+2. diagram2-system-communication-hierarchy.png -> Existing Excalidraw diagram: System Communication Hierarchy (cppforengines.pdf p. 13)
+3. image1-uproperty-rider-snippet.png        -> Rider code snippet: UPROPERTY / TObjectPtr / TSubclassOf (cppforengines.pdf p. 5)
+4. image2-behavior-tree-bb-enemyai.png       -> Behavior Tree graph BB_EnemyAI (cppforengines.pdf p. 18)
+
+CLIPS (1):
+5. clip1-enemy-ai-abort-chase.mp4            -> Short clip of Enemy AI spotting player, aborting patrol, chasing & shooting
+
+LINKS & CODE TO FILL IN projects/ue5-cpp-fps-framework.html:
+- GitHub repo URL (#TODO-ADD-GITHUB-LINK)
+- YouTube video ID for "UE5 C++ Game Year 2" walkthrough (replace VIDEO_ID)
+- Add AP_FPS::Input_DashPressed_Implementation() snippet from repo

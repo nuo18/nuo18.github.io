@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VR Arcade Experience — Compact Breakdown</title>
+  <style>
+    /* Bare-bones layout only for testing — theme styling comes later */
+    body {
+      max-width: 820px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.55;
+      background: #ffffff;
+      color: #000000;
+    }
+    img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+    figure {
+      margin: 1rem 0 1.5rem;
+      padding: 0.75rem;
+      border: 1px dashed #999;
+    }
+    figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.45rem 0.5rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.75rem 0 1.25rem;
+    }
+    .tech-tag {
+      border: 1px solid #333;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .media-grid figure {
+      margin: 0;
+    }
+    details {
+      border: 1px solid #999;
+      padding: 0.65rem 0.85rem;
+      margin: 1.25rem 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    hr {
+      margin: 1.75rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <p><a href="../index.html">&larr; Back to Portfolio</a></p>
+  </nav>
+
+  <header>
+    <h1>VR Arcade Experience &mdash; OpenXR Vertical Slice</h1>
+    <p>
+      8-day UE5 Blueprints / OpenXR VR vertical slice (pivoted from an overscoped VR Bartender project) linking playable arcade machines through a single physical coin economy.
+    </p>
+
+    <ul>
+      <li><strong>Links:</strong>
+        <a href="https://github.com/nuo18/Year2_ES_VR" target="_blank" rel="noopener">GitHub Repository</a> |
+        <a href="https://www.youtube.com/watch?v=Yp9Wn0DD7_w" target="_blank" rel="noopener">Gameplay Video</a>
+      </li>
+      <li><strong>Role:</strong> Solo Developer (Meta Quest &amp; HTC Vive)</li>
+      <li><strong>Timeline:</strong> ~8-Day Scope Pivot</li>
+    </ul>
+
+    <div class="tech-tags">
+      <span class="tech-tag">UE5</span>
+      <span class="tech-tag">Blueprints</span>
+      <span class="tech-tag">OpenXR</span>
+      <span class="tech-tag">VR</span>
+      <span class="tech-tag">Systems</span>
+    </div>
+
+    <figure>
+      <iframe
+        src="https://www.youtube.com/embed/Yp9Wn0DD7_w"
+        title="VR Arcade Experience Gameplay Video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+      <figcaption>VR Arcade vertical slice: shared coin loop, basketball machine, and slot machine.</figcaption>
+    </figure>
+  </header>
+
+  <hr>
+
+  <main>
+    <section id="systems-tools">
+      <h2>Key Systems</h2>
+
+      <h3>1. Unified Physical Coin Loop</h3>
+      <p><strong>Problem:</strong> Connecting multiple VR mini-games into one progression loop without jarring 2D menus or HUD overlays.</p>
+      <ul>
+        <li>Built physical grab/drop coins on top of UE5&rsquo;s VR Template; dropping a coin into any machine&rsquo;s slot collision trigger consumes the coin, activates that machine, and spawns reward coins toward unlocking the room exit (reused across Basketball, Slots, and a Vending Machine).</li>
+      </ul>
+
+      <h3>2. VR-Tuned Basketball &amp; Independent-Reel Slot Machine</h3>
+      <ul>
+        <li><strong>Basketball Affordance:</strong> Used a dedicated hoop box-collision trigger and deliberately damped ball bounce + widened effective hoop clearance to compensate for noisy VR motion-controller release velocities.</li>
+        <li><strong>Slot Machine Reels:</strong> Separated the mesh into 3 independently rotating wheels stopping on discrete angles so payouts evaluate actual reel rotation states rather than faking spins with scrolling textures.</li>
+      </ul>
+
+      <div class="media-grid">
+        <figure>
+          <img src="../assets/vr-arcade/basketball-trigger-graph.png" alt="Basketball Hoop Box Trigger and Scoring Blueprint">
+          <figcaption>Basketball hoop box trigger &amp; scoring Blueprint logic.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/vr-arcade/slot-machine-reels.png" alt="Slot Machine Independent Wheel Components and Rotation Logic">
+          <figcaption>Slot Machine separated reel components &amp; discrete angle evaluation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <hr>
+
+    <section id="testing-refactor">
+      <h2>Honest Scope Note &amp; What I&rsquo;d Change</h2>
+      <p>
+        <strong>What Didn&rsquo;t Ship Cleanly:</strong> Built in 8 days with limited lab headset access, so the build lacks spatial audio, diegetic scoreboards, and custom comfort/snap-turn options.
+      </p>
+      <p>
+        <strong>What I&rsquo;d Refactor:</strong> Add spatialized audio and diegetic LED scoreboards for VR presence, and write custom C++ grab/throw velocity smoothing instead of relying on stock VR Template physics.
+      </p>
+      <p><small><strong>Third-Party Assets:</strong> Arcade Room (Leandro Riquelme, Sketchfab), Basketball Machine (Harsh Kataria), Slot Machine (deepakyhr, Sketchfab), UE VR Template Plugin.</small></p>
+    </section>
+  </main>
+
+  <hr>
+
+  <footer>
+    <p><a href="../index.html">&larr; Back to Portfolio</a></p>
+  </footer>
+
+</body>
+</html>

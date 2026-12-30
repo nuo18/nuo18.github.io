@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game AI Framework — Technical Breakdown</title>
+  <style>
+    /* Bare-bones layout only for testing — theme styling comes later */
+    body {
+      max-width: 820px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.55;
+      background: #ffffff;
+      color: #000000;
+    }
+    img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+    figure {
+      margin: 1rem 0 1.5rem;
+      padding: 0.75rem;
+      border: 1px dashed #999;
+    }
+    figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.45rem 0.5rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.75rem 0 1.25rem;
+    }
+    .tech-tag {
+      border: 1px solid #333;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .media-grid figure {
+      margin: 0;
+    }
+    details {
+      border: 1px solid #999;
+      padding: 0.65rem 0.85rem;
+      margin: 1.25rem 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    hr {
+      margin: 1.75rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <p><a href="../index.html">&larr; Back to Portfolio</a></p>
+  </nav>
+
+  <!-- 1. HEADER & SHOWCASE -->
+  <header>
+    <h1>Game AI Framework &mdash; Vector Math, Steering &amp; Pathfinding</h1>
+    <p>
+      From-scratch 2D Game AI testbed built in Unity C# without NavMesh&mdash;implementing custom numerically stable vector math, 9 velocity-driven steering behaviors, priority-queue grid search (Dijkstra, A*, experimental JPS), and a priority Finite State Machine.
+    </p>
+
+    <ul>
+      <li><strong>Links:</strong>
+        <a href="#TODO-ADD-GITHUB-LINK">GitHub C# Scripts (Add Link)</a> |
+        <a href="https://www.youtube.com/watch?v=FWeBi40s8GY" target="_blank" rel="noopener">Video Showcase</a>
+      </li>
+      <li><strong>Role:</strong> Solo Developer (6 Weeks)</li>
+      <li><strong>Grade:</strong> 100%</li>
+    </ul>
+
+    <div class="tech-tags">
+      <span class="tech-tag">Unity</span>
+      <span class="tech-tag">C#</span>
+      <span class="tech-tag">Game AI</span>
+      <span class="tech-tag">Steering</span>
+      <span class="tech-tag">Pathfinding</span>
+      <span class="tech-tag">FSM</span>
+    </div>
+
+    <figure>
+      <iframe
+        src="https://www.youtube.com/embed/qSv6OitvH4s"
+        title="Game AI Steering and Pathfinding Showcase"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+      <figcaption>Steering behaviors &amp; grid pathfinding showcase (Unity C#).</figcaption>
+    </figure>
+  </header>
+
+  <hr>
+
+  <main>
+
+    <!-- 2. SYSTEMS & TOOLS -->
+    <section id="systems-tools">
+      <h2>Systems &amp; Tools</h2>
+
+      <h3>1. Custom 2D Vector Math Foundation</h3>
+      <p><strong>Problem:</strong> Relying blindly on built-in engine helpers hides floating-point edge cases (<code>NaN</code> propagation on zero vectors or out-of-range <code>acos</code> inputs) during multi-agent steering.</p>
+      <ul>
+        <li>Implemented <code>Magnitude</code>, <code>Normalise</code>, <code>Dot</code>, <code>Angle</code>, and <code>RotateVector</code> from scratch in C#, guarding <code>Angle()</code> against zero-length vectors and clamping dot-product cosines to <code>[-1, 1]</code> before <code>acos</code>.</li>
+        <li>Precomputed <code>sin(&theta;)</code> and <code>cos(&theta;)</code> once inside <code>RotateVector</code> to cut redundant trig calls during multi-agent ticks.</li>
+      </ul>
+      <figure>
+        <img src="../assets/game-ai/gif1-vector-math.gif" alt="Scene 1 Custom Vector Math Visualizer">
+        <figcaption>Scene 1: Live custom 2D vector direction &amp; rotation visualizer (<code>GameAI.pdf</code> p. 10).</figcaption>
+      </figure>
+
+      <h3>2. Velocity-Driven Steering Behaviors (9 Behaviors)</h3>
+      <p><strong>Problem:</strong> Instant &ldquo;perfect turning&rdquo; snaps agents robotically; believable autonomous locomotion requires constrained acceleration and weighted force blending.</p>
+      <ul>
+        <li>Built unified velocity steering (<code>SteeringForce = DesiredVelocity &minus; CurrentVelocity</code>) with configurable force weights across <strong>Seek, Flee, Pursuit, Evade, Arrive, Wander, Collision Avoidance</strong> (speed-scaled &plusmn;30&deg; raycast feelers), and <strong>Group Flocking</strong> (Alignment, Cohesion, Separation).</li>
+        <li>Used intercept prediction (<code>PredictionTime = Distance / (AgentSpeed + TargetSpeed)</code>) for Pursuit/Evade and linear deceleration inside <code>SlowingRadius</code> for Arrive.</li>
+      </ul>
+      <figure>
+        <img src="../assets/game-ai/diagram1-steering-force-pipeline.png" alt="Excalidraw Steering Force Pipeline Diagram">
+        <figcaption>Excalidraw diagram: Velocity steering vector math, Arrive <code>SlowingRadius</code>, and velocity-scaled raycast feelers.</figcaption>
+      </figure>
+
+      <div class="media-grid">
+        <figure>
+          <img src="../assets/game-ai/gif2-seek-flee.gif" alt="Seek and Flee Steering">
+          <figcaption>Seek &amp; Flee</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/game-ai/gif3-pursuit-evade.gif" alt="Pursuit and Evade Steering">
+          <figcaption>Pursuit &amp; Evade</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/game-ai/gif4-arrive-wander.gif" alt="Arrive and Wander Steering">
+          <figcaption>Arrive &amp; Wander</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/game-ai/gif5-collision-avoidance.gif" alt="Raycast Collision Avoidance">
+          <figcaption>Collision Avoidance (&plusmn;30&deg; Feelers)</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/game-ai/gif6-group-flocking.gif" alt="Group Flocking Alignment Cohesion Separation">
+          <figcaption>Group Flocking (Align / Cohere / Separate)</figcaption>
+        </figure>
+      </div>
+
+      <h3>3. Priority-Based Decision Making (FSM)</h3>
+      <p><strong>Problem:</strong> Autonomous agents juggling combat, pickups, and patrol need deterministic tie-breaking under competing stimuli.</p>
+      <ul>
+        <li>Built a priority-ordered Finite State Machine ranking transitions strictly by urgency: <strong>Health / Survival &gt; Combat &gt; Exploration</strong>, governing locomotion, weapon selection, and item collection.</li>
+      </ul>
+      <figure>
+        <img src="../assets/game-ai/diagram2-priority-fsm.png" alt="Priority FSM State Transition Diagram">
+        <figcaption>Excalidraw diagram: Priority FSM state transitions (Health/Pickup &gt; Combat &gt; Exploration).</figcaption>
+      </figure>
+    </section>
+
+    <hr>
+
+    <!-- 3. TESTING & QA -->
+    <section id="testing-qa">
+      <h2>Testing &amp; Pathfinding Benchmarks</h2>
+      <p>
+        Implemented priority-queue grid search supporting toggleable diagonal movement (orthogonal cost <code>1.0</code>, diagonal <code>&radic;2 &asymp; 1.41</code>) and strict corner-cutting prevention around tight wall edges.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Algorithm</th>
+            <th>Priority Metric</th>
+            <th>Observed Behavior in Testing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dijkstra</td>
+            <td><code>gCost</code> (path cost from start)</td>
+            <td>Guarantees shortest path but expands uniformly across unnecessary open tiles.</td>
+          </tr>
+          <tr>
+            <td>A*</td>
+            <td><code>fCost = gCost + hCost</code></td>
+            <td>Directs search toward goal, sharply cutting expanded nodes while staying optimal.</td>
+          </tr>
+          <tr>
+            <td>Jump Point Search (Experimental)</td>
+            <td>Pruned A* jumping to forced neighbors</td>
+            <td>Prototyped as an optimization; hit edge-case bugs in forced-neighbor detection (logged for refactor).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="media-grid">
+        <figure>
+          <img src="../assets/game-ai/gif7-dijkstra-corner-cut.gif" alt="Dijkstra Cut Corner ON vs OFF">
+          <figcaption>Dijkstra: Cut Corner ON vs. OFF (<code>GameAI.pdf</code> p. 23).</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/game-ai/gif8-astar-corner-cut.gif" alt="A* Cut Corner ON vs OFF">
+          <figcaption>A*: Cut Corner ON vs. OFF &mdash; reduced node expansion (<code>GameAI.pdf</code> p. 25).</figcaption>
+        </figure>
+      </div>
+
+      <details>
+        <summary>Optional Academic Supplement: AI Director Research Essay (Collapsed)</summary>
+        <p>Link your Director AI essay PDF here (<code>../assets/game-ai/director-ai-essay.pdf</code>) or keep a 3-bullet summary inside this toggle&mdash;never inline on the main page.</p>
+      </details>
+    </section>
+
+    <hr>
+
+    <!-- 4. WHAT I'D REFACTOR -->
+    <section id="refactor">
+      <h2>What I&rsquo;d Refactor</h2>
+      <ol>
+        <li><strong>Fix JPS Forced-Neighbor Edge Cases:</strong> Resolve diagonal corner-transition bugs in the experimental Jump Point Search solver and add automated grid regression tests verifying JPS path lengths match A*.</li>
+        <li><strong>Spatial Partitioning for Mass Flocking:</strong> Replace O(n&sup2;) neighbor checks with a uniform spatial hash grid so flocking scales cleanly to hundreds of agents.</li>
+        <li><strong>Data-Driven Steering Profiles:</strong> Move per-behavior force weights and feeler radii into Unity <code>ScriptableObject</code> assets for non-programmer tuning.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <hr>
+
+  <footer>
+    <p><a href="../index.html">&larr; Back to Portfolio</a></p>
+  </footer>
+
+</body>
+</html>

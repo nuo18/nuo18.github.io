@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UE5 C++ DDA &amp; Telemetry Systems Study — Technical Breakdown</title>
+  <style>
+    /* Bare-bones layout only for testing — theme styling comes later */
+    body {
+      max-width: 820px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.55;
+      background: #ffffff;
+      color: #000000;
+    }
+    img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+    figure {
+      margin: 1rem 0 1.5rem;
+      padding: 0.75rem;
+      border: 1px dashed #999;
+    }
+    figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.45rem 0.5rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.75rem 0 1.25rem;
+    }
+    .tech-tag {
+      border: 1px solid #333;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .media-grid figure {
+      margin: 0;
+    }
+    details {
+      border: 1px solid #999;
+      padding: 0.65rem 0.85rem;
+      margin: 1.25rem 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    hr {
+      margin: 1.75rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <p><a href="../index.html">&larr; Back to Portfolio</a></p>
+  </nav>
+
+  <!-- 1. HEADER & SHOWCASE -->
+  <header>
+    <h1>Dynamic Difficulty Adjustment (DDA) &amp; Telemetry Study</h1>
+    <p>
+      Controlled UE5.6 C++ twin-stick roguelike testbed and room-level telemetry pipeline built to evaluate proactive, between-run Dynamic Difficulty Adjustment against Static Difficulty Modes (n = 16 blind playtest; &minus;56% room clear time variance).
+    </p>
+
+    <ul>
+      <li><strong>Links:</strong>
+        <a href="#TODO-ADD-GITHUB-LINK">GitHub Repository (Add Link)</a> |
+        <a href="../assets/dda-telemetry/dissertation.pdf" target="_blank" rel="noopener">Full Dissertation (PDF)</a>
+      </li>
+      <li><strong>Role:</strong> Solo Developer &amp; Researcher (BSc Honours Dissertation)</li>
+      <li><strong>Grade:</strong> 70% (First-Class Honours)</li>
+    </ul>
+
+    <div class="tech-tags">
+      <span class="tech-tag">UE5.6</span>
+      <span class="tech-tag">C++</span>
+      <span class="tech-tag">DDA</span>
+      <span class="tech-tag">Telemetry</span>
+      <span class="tech-tag">Logging</span>
+      <span class="tech-tag">Data Analysis</span>
+    </div>
+
+    <figure>
+      <video controls loop muted playsinline>
+        <source src="../assets/dda-telemetry/hero-debug-hud-clip.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <figcaption>30&ndash;45s gameplay clip with live debug HUD showing DDA multiplier and room telemetry (swap for YouTube <code>&lt;iframe&gt;</code> if hosted on YouTube).</figcaption>
+    </figure>
+  </header>
+
+  <hr>
+
+  <main>
+
+    <!-- 2. SYSTEMS & TOOLS -->
+    <section id="systems-tools">
+      <h2>Systems &amp; Tools</h2>
+
+      <h3>1. Controlled 10-Room C++ Testbed</h3>
+      <p><strong>Problem:</strong> Procedural layouts, random loot, and meta-progression introduce confounding variance that hides whether difficulty changes came from DDA math or RNG.</p>
+      <ul>
+        <li>Built a deterministic 10-room permadeath loop (50 HP player, twin-stick aim/shoot + dash; 2 full clears to finish) using default meshes and fixed layouts.</li>
+        <li>Engineered 4 modular enemy movement archetypes (Static, Random, Chase, Dash/Teleport) paired with directional, aimed, and randomized firing patterns.</li>
+      </ul>
+
+      <h3>2. Proactive, Bounded DDA Controller (C++)</h3>
+      <p><strong>Problem:</strong> Mid-combat reactive DDA feels like obvious rubber-banding and damages perceived player agency.</p>
+      <ul>
+        <li>Compared Static Difficulty Modes (Easy <code>0.5</code>, Medium <code>1.0</code>, Hard <code>1.5</code> locked per session) against a between-run DDA evaluator that computes a Skill Score from room telemetry and clamps a global multiplier strictly to <code>[0.5, 1.5]</code>.</li>
+        <li>Scaled the exact same 4 enemy stats (<code>MaxHealth</code>, <code>Damage</code>, <code>MoveSpeed</code>, <code>AttackSpeed</code>) while keeping AI behavior and room geometry identical, holding intervention variance to <code>0.008&ndash;0.014</code>.</li>
+      </ul>
+      <figure>
+        <img src="../assets/dda-telemetry/diagram1-dda-telemetry-loop.png" alt="Closed-Loop DDA and Telemetry Pipeline Diagram">
+        <figcaption>Excalidraw diagram: 10-Room Combat Loop &rarr; C++ Telemetry Collector &rarr; End-of-Run Skill Evaluator &rarr; Clamped Multiplier <code>[0.5, 1.5]</code> &rarr; Enemy Stat Scaler.</figcaption>
+      </figure>
+      <pre><code>// [PULL FROM UE5.6 REPO]: Paste your C++ Player Skill Score calculation,
+// FMath::Clamp(DifficultyMultiplier, 0.5f, 1.5f), and 4-stat enemy scaler here.</code></pre>
+
+      <h3>3. Room-Level C++ Telemetry Logger</h3>
+      <p><strong>Problem:</strong> Win/loss outcomes alone cannot prove whether an adaptive system stabilizes pacing or merely masks wild difficulty spikes.</p>
+      <ul>
+        <li>Instrumented room completion hooks in C++ to log runs to 2 clears, deaths, per-room clear time (mean &amp; variance), per-room damage taken (mean &amp; variance), skill score, and DDA intervention magnitude.</li>
+        <li>Paired automated telemetry exports with an immediate 11-item 5-point Likert survey on focus, time distortion, perceived control, fairness, and adaptivity.</li>
+      </ul>
+      <pre><code>// [PULL FROM UE5.6 REPO]: Paste your room-completion telemetry capture
+// and CSV / log export snippet here.</code></pre>
+    </section>
+
+    <hr>
+
+    <!-- 3. TESTING & QA -->
+    <section id="testing-qa">
+      <h2>Testing &amp; Empirical Results (n = 16)</h2>
+      <p>
+        Blind, between-subjects playtest (8 DDA, 8 SDM) on standardized lab hardware with controllers only. DDA cut room clear time variance by 56% and eliminated both trivialized zero-damage runs and severe failure walls.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Telemetry Metric</th>
+            <th>DDA (n = 8)</th>
+            <th>SDM (n = 8)</th>
+            <th>Takeaway</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Room Clear Time Variance</td>
+            <td><strong>8.96</strong></td>
+            <td>20.45</td>
+            <td>56% lower volatility (SDM peaked at 51.66, ID 14).</td>
+          </tr>
+          <tr>
+            <td>Room Clear Time (Mean)</td>
+            <td>26.87 s</td>
+            <td>18.34 s</td>
+            <td>SDM had trivialized outliers down to 8.99 s &amp; 9.30 s.</td>
+          </tr>
+          <tr>
+            <td>Runs Required (Mean / Range)</td>
+            <td>7.25 (4&ndash;9)</td>
+            <td>5.13 (2&ndash;11)</td>
+            <td>Tight clustering under DDA vs. polarized extremes in SDM.</td>
+          </tr>
+          <tr>
+            <td>Death Rate (Mean / Range)</td>
+            <td>5.25 (2&ndash;7)</td>
+            <td>3.13 (0&ndash;9)</td>
+            <td>SDM ranged from 0 deaths (trivial) to 9-death walls.</td>
+          </tr>
+          <tr>
+            <td>Damage Taken / Room (Mean)</td>
+            <td>5.82</td>
+            <td>4.18</td>
+            <td>SDM included 0.0 avg damage (zero friction).</td>
+          </tr>
+          <tr>
+            <td>Damage Taken Variance</td>
+            <td>4.76</td>
+            <td>5.22</td>
+            <td>SDM spiked up to 16.80 variance (ID 8).</td>
+          </tr>
+          <tr>
+            <td>DDA Intervention Variance</td>
+            <td>0.008&ndash;0.014</td>
+            <td>N/A</td>
+            <td>Smooth, bounded updates with zero aggressive rubber-banding.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Post-Session Survey (Agree / Strongly Agree)</th>
+            <th>DDA (n = 8)</th>
+            <th>SDM (n = 8)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Difficulty well-matched to skill level</td>
+            <td><strong>87.5% (7/8)</strong></td>
+            <td>12.5% (1/8)</td>
+          </tr>
+          <tr>
+            <td>Failures felt fair &amp; understandable</td>
+            <td><strong>100% (8/8)</strong></td>
+            <td>50.0% (4/8)</td>
+          </tr>
+          <tr>
+            <td>Felt in control of actions (Agency)</td>
+            <td><strong>100% (8/8)</strong></td>
+            <td>75.0% (6/8)</td>
+          </tr>
+          <tr>
+            <td>Felt fully focused / Lost track of time (Flow)</td>
+            <td><strong>100% / 100%</strong></td>
+            <td>62.5% / 37.5%</td>
+          </tr>
+          <tr>
+            <td>Session felt &ldquo;too easy&rdquo; / &ldquo;too hard&rdquo;</td>
+            <td>12.5% / 0.0%</td>
+            <td>62.5% / 12.5%</td>
+          </tr>
+          <tr>
+            <td>Difficulty felt consistent (no sudden spikes)</td>
+            <td>75.0% (6/8)</td>
+            <td>62.5% (5/8)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul>
+        <li><strong>Frictionless Mastery = Boredom:</strong> SDM ID 6 (0 deaths, 0.0 avg damage, 2 runs) disagreed on focus, time distortion, and replayability, while DDA ID 1 (2 deaths, 5.17 avg damage, 4 runs) strongly agreed on all three.</li>
+        <li><strong>Placebo Adaptivity:</strong> 4/8 static-mode participants believed the game adapted to them despite zero dynamic logic&mdash;confirming why telemetry must always be triangulated against self-report surveys.</li>
+      </ul>
+
+      <div class="media-grid">
+        <figure>
+          <img src="../assets/dda-telemetry/chart1-clear-time-variance.png" alt="Room Clear Time Variance per Participant (DDA vs SDM)">
+          <figcaption>Chart 1: Room Clear Time Variance per participant (DDA clustered 7&ndash;13.7 vs. SDM spikes to 40.5 &amp; 51.66).</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/dda-telemetry/chart2-survey-comparison.png" alt="Post-Session Player Experience Comparison (DDA vs SDM)">
+          <figcaption>Chart 2: DDA vs. SDM on Skill Match (87.5% vs 12.5%), Fairness (100% vs 50%), and Flow (100% vs 37.5%).</figcaption>
+        </figure>
+      </div>
+
+      <!-- COLLAPSIBLE DISSERTATION ESSAY DROPDOWN -->
+      <details>
+        <summary>Read Full Dissertation Summary &amp; Essay (Optional Deep Dive)</summary>
+        <p>
+          <strong>Research Question:</strong> Does proactive, between-run Dynamic Difficulty Adjustment stabilize moment-to-moment challenge in permadeath roguelikes without degrading perceived player agency compared to Static Difficulty Modes?
+        </p>
+        <p>
+          <!-- OPTIONAL: Paste your dissertation abstract / condensed essay sections here if you want readers to read inline, or keep it tight with the PDF download below. -->
+          <strong>Methodology &amp; Isolation:</strong> Built a fixed 10-room twin-stick testbed in UE5.6 C++ omitting RNG loot, procedural rooms, and meta-progression so behavioral variance maps directly to difficulty scaling. Evaluated 16 blind participants (8 DDA, 8 SDM) via automated C++ room telemetry and an 11-item post-session Likert survey.
+        </p>
+        <p>
+          <strong>Key Findings:</strong> Bounded between-run DDA reduced room clear time variance by 56% (8.96 vs. 20.45) with low intervention volatility (0.008&ndash;0.014), achieved 100% perceived agency and failure fairness, and surfaced a 50% placebo adaptivity effect in static-mode players.
+        </p>
+        <p>
+          <a href="../assets/dda-telemetry/dissertation.pdf" target="_blank" rel="noopener">Download Full BSc Honours Dissertation (PDF)</a>
+        </p>
+      </details>
+    </section>
+
+    <hr>
+
+    <!-- 4. WHAT I'D REFACTOR -->
+    <section id="refactor">
+      <h2>What I&rsquo;d Refactor / Next Steps</h2>
+      <ol>
+        <li><strong>Encounter-Composition Weighting:</strong> Expand beyond flat scalar stat multipliers to dynamically adjust enemy archetype composition and co-exist with procedural rooms/item synergies without punishing strong player builds.</li>
+        <li><strong>Native UE5 Slate Telemetry Window:</strong> Expose live skill scores, multiplier curves, and room variance inside a custom Slate editor debug tool for rapid designer tuning.</li>
+        <li><strong>Larger Cohort Validation:</strong> Scale testing from n = 16 university participants to n = 40+ across broader skill tiers for formal statistical significance testing.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <hr>
+
+  <footer>
+    <p><a href="../index.html">&larr; Back to Portfolio</a></p>
+  </footer>
+
+</body>
+</html>

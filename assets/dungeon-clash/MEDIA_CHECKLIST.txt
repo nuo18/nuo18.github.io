@@ -1,0 +1,12 @@
+DUNGEON CLASH — ASSET CHECKLIST (6 Local Files + 1 YouTube Embed)
+Folder: assets/dungeon-clash/
+
+IMAGES (4):
+1. image2-github-pr4-week5.png        -> GitHub PR #4 "Ready for Week 5" (PDF p. 74)
+2. image4-montage-anim-notifies.png   -> Montage Timeline: Attack, Sound, Buffer Anim Notifies (PDF p. 77 or p. 79)
+3. image7-shared-camera-graph.png     -> BP_SharedCamera Centroid/Zoom + StartCamera/StopCamera (PDF p. 62)
+4. image10-bug-triage-sheet.png       -> Bug Reporting Triage Sheet (PDF p. 74)
+
+CLIPS (2 — swap <video> for <img> if using .gif):
+5. clip1-knockback-scaling.mp4        -> Damage % scaling knockback distance (Week 2 clip)
+6. clip2-combo-buffer-hitstun.mp4     -> 3-hit combo, input buffering, and dynamic hit stun (Week 6/7 clip)

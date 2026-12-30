@@ -1,0 +1,23 @@
+GAME AI FRAMEWORK (UNITY C#) — ASSET CHECKLIST
+Folder: assets/game-ai/
+
+DIAGRAMS (2 — Excalidraw):
+1. diagram1-steering-force-pipeline.png -> Steering Force vector math + Arrive SlowingRadius + Raycast Feelers
+2. diagram2-priority-fsm.png            -> Priority FSM state diagram (Health/Pickup > Combat > Exploration)
+
+GIFS (8 — combine or split freely in the .media-grid):
+3. gif1-vector-math.gif                 -> Scene 1 Vector Math visualizer (GameAI.pdf p. 10)
+4. gif2-seek-flee.gif                   -> Seek & Flee
+5. gif3-pursuit-evade.gif               -> Pursuit & Evade
+6. gif4-arrive-wander.gif               -> Arrive & Wander
+7. gif5-collision-avoidance.gif         -> Collision Avoidance (+-30 deg raycast feelers)
+8. gif6-group-flocking.gif              -> Group Flocking (Alignment, Cohesion, Separation)
+9. gif7-dijkstra-corner-cut.gif         -> Dijkstra Cut Corner ON vs OFF (GameAI.pdf p. 23)
+10. gif8-astar-corner-cut.gif           -> A* Cut Corner ON vs OFF (GameAI.pdf p. 25)
+
+OPTIONAL:
+11. director-ai-essay.pdf               -> Link inside the collapsed <details> block (never inline)
+
+LINKS TO FILL IN projects/game-ai-framework.html:
+- GitHub C# scripts repo URL (#TODO-ADD-GITHUB-LINK)
+(YouTube embed qSv6OitvH4s and showcase link FWeBi40s8GY are already wired.)

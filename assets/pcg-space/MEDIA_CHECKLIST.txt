@@ -1,0 +1,11 @@
+PCG SPACE CREATOR — ASSET CHECKLIST (5 Local Images + 1 YouTube Embed)
+Folder: assets/pcg-space/
+
+IMAGES (5):
+1. image1-debris-pcg-graph.png           -> Debris Field PCG Graph: Dual Density Filters + Difference node (PDF p. 27)
+2. image3-asteroid-belt-500-vs-10000.png -> Side-by-side Asteroid Belt 500 vs 10,000 rocks (PDF pp. 33-35)
+3. image4-planet-viewport-details.png    -> BP_Planet_Parent Viewport + Categorized Details Panel (PDF pp. 46-47)
+4. image6-blackhole-star-editor.png      -> BP_BlackHole and BP_Star live in Level Editor (PDF p. 64/70/72)
+5. image8-final-combined-space-scene.png -> Final Combined Space Scene with Convolution Bloom (PDF pp. 85-86)
+
+NOTE: YouTube hero embed (iVZpRfrt66Q) and GitHub link (PCG_Year3) are already wired.

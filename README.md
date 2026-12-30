@@ -1,1 +1,0 @@
-Necessity drives innovation. Open source amplifies it.

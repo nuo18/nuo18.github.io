@@ -1,0 +1,13 @@
+UE5 C++ DDA & TELEMETRY — ASSET CHECKLIST
+Folder: assets/dda-telemetry/
+
+1. hero-debug-hud-clip.mp4         -> 30-45s gameplay clip with live debug HUD (DDA multiplier + room telemetry)
+2. diagram1-dda-telemetry-loop.png -> Excalidraw diagram: Closed-Loop DDA & Telemetry Pipeline
+3. chart1-clear-time-variance.png  -> Per-participant Room Clear Time Variance chart (from Appendix 2)
+4. chart2-survey-comparison.png    -> DDA vs SDM survey comparison bar chart
+5. dissertation.pdf                -> Full First-Class BSc Dissertation PDF (optional download link)
+
+CODE & LINKS TO FILL IN projects/ue5-cpp-dda-telemetry.html:
+- GitHub repo URL (#TODO-ADD-GITHUB-LINK)
+- Paste real C++ Skill Score + Clamp + Stat Scaler snippet
+- Paste real C++ Telemetry logger / CSV export snippet

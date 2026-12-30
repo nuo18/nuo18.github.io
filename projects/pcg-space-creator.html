@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCG Space Creator — Technical Breakdown</title>
+  <style>
+    /* Bare-bones layout only for testing — theme styling comes later */
+    body {
+      max-width: 820px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.55;
+      background: #ffffff;
+      color: #000000;
+    }
+    img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+    figure {
+      margin: 1rem 0 1.5rem;
+      padding: 0.75rem;
+      border: 1px dashed #999;
+    }
+    figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.45rem 0.5rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.75rem 0 1.25rem;
+    }
+    .tech-tag {
+      border: 1px solid #333;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .media-grid figure {
+      margin: 0;
+    }
+    details {
+      border: 1px solid #999;
+      padding: 0.65rem 0.85rem;
+      margin: 1.25rem 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    hr {
+      margin: 1.75rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <p><a href="../index.html">&larr; Back to Portfolio</a></p>
+  </nav>
+
+  <!-- 1. HEADER & SHOWCASE -->
+  <header>
+    <h1>PCG Space Creator &mdash; Modular UE5 Editor Toolset</h1>
+    <p>
+      Offline, designer-facing UE5 space environment toolset shipping 7 modular Blueprint tools (~200 exposed Details Panel parameters, stress-tested to 10,000+ instances and validated across a 19-case QA matrix).
+    </p>
+
+    <ul>
+      <li><strong>Links:</strong>
+        <a href="https://github.com/nuo18/PCG_Year3" target="_blank" rel="noopener">GitHub Repository</a> |
+        <a href="https://www.youtube.com/watch?v=iVZpRfrt66Q" target="_blank" rel="noopener">Demo Video</a>
+      </li>
+      <li><strong>Role:</strong> Solo Developer (Tools &amp; Technical Art)</li>
+      <li><strong>Timeline:</strong> 9 Weeks</li>
+    </ul>
+
+    <div class="tech-tags">
+      <span class="tech-tag">UE5</span>
+      <span class="tech-tag">PCG</span>
+      <span class="tech-tag">Blueprints</span>
+      <span class="tech-tag">Niagara</span>
+      <span class="tech-tag">Materials</span>
+      <span class="tech-tag">Tools</span>
+    </div>
+
+    <figure>
+      <iframe
+        src="https://www.youtube.com/embed/iVZpRfrt66Q"
+        title="PCG Space Creator Live Editor Demo"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+      <figcaption>Live Level Editor Details Panel demo across planets, asteroid belts, black hole, galaxy, and lighting.</figcaption>
+    </figure>
+  </header>
+
+  <hr>
+
+  <main>
+
+    <!-- 2. SYSTEMS & TOOLS -->
+    <section id="systems-tools">
+      <h2>Systems &amp; Tools</h2>
+
+      <h3>1. PCG Spatial Generators &amp; Instance-Local Isolation</h3>
+      <p><strong>Problem:</strong> Designers needed independent, non-overlapping asteroid belts and 3D debris fields, but shared PCG graph variables initially caused parameter edits on one actor to mutate every other belt in the level.</p>
+      <ul>
+        <li><strong>Spline Asteroid Belt (<code>BP_AsteroidBelt_Region</code>):</strong> Spline Sampler &rarr; Transform Points &rarr; Extents Modifier &rarr; Self Pruning &rarr; Density Filter &rarr; Static Mesh Spawner; stress-tested live from 500 to 10,000+ rocks.</li>
+        <li><strong>3D Debris Field (<code>BP_Debris</code>):</strong> Volume Sampler split across two Density Filters (large vs. small rocks) with a PCG <code>Difference</code> node subtracting large-rock points so small debris never spawns inside boulders.</li>
+        <li><strong>Per-Instance Isolation Fix:</strong> Switched graph parameters to <em>Instance Local</em> overrides pushed into <code>PCG &rarr; GraphInstance</code> via <code>SetFloatParameter</code> in the Construction Script with a <code>ForceRegen</code> trigger.</li>
+      </ul>
+      <div class="media-grid">
+        <figure>
+          <img src="../assets/pcg-space/image1-debris-pcg-graph.png" alt="Debris Field PCG Graph with Dual Density Filters and Difference Node">
+          <figcaption><code>BP_Debris</code> PCG graph: dual Density Filters + <code>Difference</code> node (PDF p. 27).</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/pcg-space/image3-asteroid-belt-500-vs-10000.png" alt="Asteroid Belt 500 vs 10,000 rocks comparison">
+          <figcaption>Live scaling stress test: 500 vs. 10,000+ asteroids via Details Panel (PDF pp. 33&ndash;35).</figcaption>
+        </figure>
+      </div>
+
+      <h3>2. Procedural Celestial Wrappers (Planets, Stars, Black Hole)</h3>
+      <p><strong>Problem:</strong> Authoring varied planets and celestial bodies normally forces level designers into complex Material Graphs and uncoordinated light setups.</p>
+      <ul>
+        <li><strong>Layered Planet Builder (<code>BP_Planet_Parent</code>):</strong> 4 stacked meshes (Body, Clouds, Atmosphere, Ring) driven by Construction Script Dynamic Material Instances exposing 50&ndash;60 categorized parameters over <code>M_Planet_Master</code> (570 base-pass instructions, 3 texture samplers) and Fresnel <code>M_AtmosphereBubble</code>.</li>
+        <li><strong>Star, Skybox &amp; Black Hole:</strong> Built <code>BP_Star</code> (animated emissive surface synced with light component), <code>BP_Skybox</code> (HDRI swap/rotation DMI), and <code>BP_BlackHole</code> wrapping an open-source HLSL gravitational lensing ray-marching shader (credited to <em>Arghanion&rsquo;s Puzzlebox</em>)&mdash;deliberately skipping DMI creation in favor of <code>SetScalarParameterValueOnMaterials</code> since only scalar/vector values change.</li>
+      </ul>
+      <div class="media-grid">
+        <figure>
+          <img src="../assets/pcg-space/image4-planet-viewport-details.png" alt="BP_Planet_Parent Viewport and Categorized Details Panel">
+          <figcaption><code>BP_Planet_Parent</code> viewport &amp; categorized Details Panel (PDF pp. 46&ndash;47).</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/pcg-space/image6-blackhole-star-editor.png" alt="BP_BlackHole and BP_Star live in Level Editor">
+          <figcaption><code>BP_BlackHole</code> (third-party HLSL shader by Arghanion&rsquo;s Puzzlebox) &amp; <code>BP_Star</code> in editor (PDF p. 64/70/72).</figcaption>
+        </figure>
+      </div>
+
+      <h3>3. Niagara Galaxy VFX &amp; Cinematic Lighting Rig</h3>
+      <p><strong>Problem:</strong> Blank space levels look flat without consistent bloom and volumetric-feeling spiral backdrops.</p>
+      <ul>
+        <li><strong><code>BP_Galaxy</code> + <code>NS_Galaxy</code>:</strong> Spawns 10,000+ GPU/sprite particles in a Torus driven by Vortex Force, Baked Medium Curl Noise, and Drag, with 12 Niagara User Parameters bound via Construction Script.</li>
+        <li><strong><code>BP_Cinematic_Lighting</code>:</strong> Drag-and-drop rig combining DirectionalLight, SkyAtmosphere, and a Post-Process Volume tuned with Convolution Bloom (Intensity <code>0.675</code>, Threshold <code>-1.0</code>).</li>
+      </ul>
+      <figure>
+        <img src="../assets/pcg-space/image8-final-combined-space-scene.png" alt="Final Combined Space Scene with Cinematic Lighting and Convolution Bloom">
+        <figcaption>Combined space scene authored with the 7 modular actors &amp; Convolution Bloom rig (PDF pp. 85&ndash;86).</figcaption>
+      </figure>
+    </section>
+
+    <hr>
+
+    <!-- 3. TESTING & QA -->
+    <section id="testing-qa">
+      <h2>Testing &amp; QA (19-Case Validation Matrix)</h2>
+      <p>
+        Tested beyond the happy path using a 19-case QA matrix covering multi-instance isolation, 500x scaling, post-process interaction, and editor responsiveness. Key defects and constraints discovered:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Test Case</th>
+            <th>Observed Result</th>
+            <th>Root Cause / Resolution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dual Asteroid Belts around one planet</td>
+            <td>Independent orbits &amp; seeds; zero cross-instance bleed.</td>
+            <td>Verified Instance-Local PCG parameter architecture.</td>
+          </tr>
+          <tr>
+            <td>Rotate <code>BP_Planet_Parent</code> in editor</td>
+            <td>Mesh rotated; surface continents stayed static.</td>
+            <td>Noise sampled <code>WorldPosition</code> instead of <code>LocalPosition</code> (logged for refactor).</td>
+          </tr>
+          <tr>
+            <td>Scale planet down into a moon</td>
+            <td>Surface noise did not scale proportionally.</td>
+            <td>Requires manual <code>NoiseScale</code> adjustment to match actor scale.</td>
+          </tr>
+          <tr>
+            <td>Scale <code>BP_BlackHole</code> to 500x</td>
+            <td>Held visual quality, slight flicker inside PPVs.</td>
+            <td>Known translucency/post-process sorting constraint; documented.</td>
+          </tr>
+          <tr>
+            <td>High-density Debris Field regen</td>
+            <td>Live updates with no frame spikes when mesh collision is off.</td>
+            <td>Documented disabling static mesh collision on decorative belts.</td>
+          </tr>
+          <tr>
+            <td>Scale <code>BP_Galaxy</code> uniformly</td>
+            <td>Torus radius and particle sprites went out of proportion.</td>
+            <td>Needs single master scale multiplier coupling radius &amp; sprite size.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <!-- 4. WHAT I'D REFACTOR -->
+    <section id="refactor">
+      <h2>What I&rsquo;d Refactor</h2>
+      <ol>
+        <li><strong>Fix World-Space Noise &amp; Atmosphere Shader Cost:</strong> Switch <code>M_Planet_Master</code> to Object/Local-space coordinates so terrain rotates with the mesh, and convert <code>M_AtmosphereBubble</code> (currently 1,155 base-pass / 344 vertex instructions) to an Unlit rim shader.</li>
+        <li><strong>Replace 60-Node DMI Chain with <code>UPrimaryDataAsset</code> / C++ Structs:</strong> Iterate over parameter maps in C++ for 1-click biome presets (Rocky, Ice, Volcanic) and eliminate string-typo risk.</li>
+        <li><strong>Multi-Mesh PCG Spawner, Master Scale &amp; Docs:</strong> Add weighted rock variation tables, couple Galaxy torus/sprite scale to one master float, and ship parameter tooltips + an Editor Utility reference panel.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <hr>
+
+  <footer>
+    <p><a href="../index.html">&larr; Back to Portfolio</a></p>
+  </footer>
+
+</body>
+</html>
