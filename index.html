@@ -3,261 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>vedang kadam — systems &amp; tools programmer</title>
-  <style>
-    /* Bare-bones structural layout only — no theme/colors yet */
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      max-width: 960px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-      line-height: 1.55;
-      background: #ffffff;
-      color: #000000;
-    }
-    img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* CENTERED SECTION DIVIDERS: ────── section title ────── */
-    .section-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      text-align: center;
-      font-size: 1.15rem;
-      font-weight: normal;
-      margin: 2.5rem 0 1.5rem;
-    }
-    .section-divider::before,
-    .section-divider::after {
-      content: "";
-      flex: 1;
-      border-top: 1px solid #999;
-    }
-
-    /* TOP HERO: PROFILE LEFT + HUGE [ ] BRACKET ABOUT RIGHT */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 230px 1fr;
-      gap: 2rem;
-      align-items: stretch;
-    }
-    .profile-col {
-      text-align: center;
-    }
-    .profile-pic {
-      width: 132px;
-      height: 132px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin: 0 auto 0.75rem;
-      border: 1px solid #999;
-    }
-    .profile-col h1 {
-      margin: 0 0 0.25rem;
-      font-size: 1.45rem;
-    }
-    .profile-role,
-    .profile-location {
-      margin: 0.2rem 0;
-      font-size: 0.95rem;
-    }
-    .profile-links {
-      margin-top: 0.75rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.4rem 0.75rem;
-    }
-
-    /* HUGE [ ] BRACKET BOX AROUND ABOUT */
-    .about-bracket {
-      position: relative;
-      padding: 1.25rem 1.75rem;
-      border-left: 2px solid #000;
-      border-right: 2px solid #000;
-    }
-    /* Top & bottom short horizontal arms forming huge [ and ] */
-    .about-bracket::before,
-    .about-bracket::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(
-        to right,
-        #000 0, #000 26px,
-        transparent 26px, transparent calc(100% - 26px),
-        #000 calc(100% - 26px), #000 100%
-      );
-    }
-    .about-bracket::before {
-      top: 0;
-    }
-    .about-bracket::after {
-      bottom: 0;
-    }
-    .about-title {
-      text-align: center;
-      margin: 0 0 0.85rem;
-      font-size: 1.15rem;
-      font-weight: normal;
-    }
-    .about-bracket .tech-tags {
-      justify-content: flex-start;
-    }
-
-    /* MAJOR PROJECTS: OPEN BORDERLESS 2-COLUMN GRID */
-    .major-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2rem 1.75rem;
-    }
-    .project-card {
-      display: flex;
-      flex-direction: column;
-      text-align: center;
-    }
-    .thumb-wrap {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 1px dashed #999;
-      margin-bottom: 0.75rem;
-      overflow: hidden;
-      background: #f6f6f6;
-    }
-    .thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .thumb-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      color: #555;
-      padding: 1rem;
-      text-align: center;
-    }
-    .project-card h3 {
-      margin: 0 0 0.35rem;
-      font-size: 1.1rem;
-    }
-    .project-card p {
-      margin: 0 0 0.65rem;
-      font-size: 0.95rem;
-    }
-    .project-card .tech-tags {
-      justify-content: center;
-    }
-
-    /* TECH TAGS (LOWERCASE, UNIFIED WITH PROJECT PAGES) */
-    .tech-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin: 0.35rem 0 0.5rem;
-    }
-    .tech-tag {
-      border: 1px solid #333;
-      padding: 0.1rem 0.45rem;
-      font-size: 0.8rem;
-    }
-
-    /* MORE PROJECTS: CLEAN ROW LIST WITH NO ROW DIVIDERS */
-    .more-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    .more-table td {
-      border: 0;
-      padding: 0.45rem 0.5rem;
-      vertical-align: middle;
-    }
-    .more-year {
-      width: 64px;
-      white-space: nowrap;
-      font-family: monospace;
-    }
-    .more-title {
-      font-weight: bold;
-    }
-    .more-tags {
-      text-align: right;
-    }
-    .more-tags .tech-tags {
-      margin: 0;
-      justify-content: flex-end;
-    }
-
-    /* EXPERIENCE & EDUCATION (OPEN 2-COLUMN SPLIT) */
-    .bg-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 2rem;
-      align-items: start;
-    }
-    .bg-grid h3 {
-      margin: 0 0 0.2rem;
-    }
-    .meta-line {
-      margin: 0 0 0.5rem;
-      font-size: 0.9rem;
-      color: #444;
-    }
-    .bg-grid ul {
-      margin: 0.4rem 0 0 1.15rem;
-      padding: 0;
-    }
-    .edu-item {
-      margin-bottom: 1rem;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.9rem;
-      color: #444;
-      margin-top: 3rem;
-    }
-
-    @media (max-width: 720px) {
-      .hero-grid,
-      .major-grid,
-      .bg-grid {
-        grid-template-columns: 1fr;
-      }
-      .more-table,
-      .more-table tbody,
-      .more-table tr,
-      .more-table td {
-        display: block;
-        width: 100%;
-        text-align: left;
-      }
-      .more-table tr {
-        padding: 0.5rem 0;
-      }
-      .more-table td {
-        padding: 0.15rem 0;
-      }
-      .more-tags .tech-tags {
-        justify-content: flex-start;
-      }
-    }
-  </style>
+  <title>vedang kadam portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home-page">
 
   <!-- HERO: PROFILE LEFT + HUGE [ ] ABOUT RIGHT -->
   <header class="hero-grid">
@@ -300,7 +52,7 @@
 
     <!-- MAJOR PROJECTS (6 SLOTS — OPEN BORDERLESS 2x3 GRID) -->
     <section id="major-projects">
-      <h2 class="section-divider">major projects</h2>
+      <h2 class="section-divider">[ major projects ]</h2>
 
       <div class="major-grid">
 
@@ -400,7 +152,7 @@
 
     <!-- MORE PROJECTS & TOOLS (NO ROW DIVIDERS; 3-COL: YEAR | TITLE | RIGHT-ALIGNED TAGS) -->
     <section id="more-projects">
-      <h2 class="section-divider">more projects &amp; tools</h2>
+      <h2 class="section-divider">[ more projects &amp; tools ]</h2>
 
       <table class="more-table">
         <tbody>
@@ -471,7 +223,7 @@
 
     <!-- EXPERIENCE & EDUCATION -->
     <section id="background">
-      <h2 class="section-divider">experience &amp; education</h2>
+      <h2 class="section-divider">[ experience &amp; education ]</h2>
 
       <div class="bg-grid">
         <div>
@@ -500,7 +252,7 @@
 
     <!-- CREDITS -->
     <section id="credits">
-      <h2 class="section-divider">credits</h2>
+      <h2 class="section-divider">[ credits ]</h2>
       <!-- TODO: add your inspirations, fonts, color themes, or acknowledgements here -->
       <p>[add credits here]</p>
     </section>
@@ -511,5 +263,6 @@
     <p>&copy; nuo18 &middot; portfolio</p>
   </footer>
 
+  <script src="script.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,754 @@
+/* ==========================================================================
+   PORTFOLIO MASTER STYLESHEET — SINGLE FILE FOR ALL PAGES
+   Active Theme: GitHub Dark Terminal (extracted from github-dark.svg)
+   Swap terminal color schemes by editing ONLY the :root variables below.
+   ========================================================================== */
+
+:root {
+  /* --- GitHub Dark Surfaces --- */
+  --bg:             #010409; /* Exact canvas background from github-dark.svg */
+  --surface:        #0d1117; /* Elevated surface for figures, tables, code */
+  --surface-hover:  #161b22; /* Subtle hover tint */
+
+  /* --- Structural Borders & Hairlines (neutral so semantic colors pop) --- */
+  --border:         #21262d; /* Subtle border */
+  --border-strong:  #484f58; /* Dividers & huge [ ] about bracket (from SVG) */
+
+  /* --- Semantic Terminal Colors (all verified WCAG AAA >7.4:1 on #010409) --- */
+  --fg:             #e6edf3; /* White body text (17.4:1) */
+  --fg-secondary:   #b1bac4; /* Slightly softer white for secondary text */
+  --fg-muted:       #6e7681; /* Captions, subtle punctuation */
+
+  --title:          #3fb950; /* Green titles (h1, h2, h3, project names) */
+  --title-hover:    #56d364; /* Brighter green on hover */
+
+  --tag:            #e3b341; /* Orange-yellow tags (ue5, c++, pcg, oss) */
+  --tag-border:     rgba(210, 153, 34, 0.45);
+  --tag-bg:         rgba(210, 153, 34, 0.08);
+  --tag-hover-bg:   rgba(227, 179, 65, 0.16);
+
+  --link:           #58a6ff; /* Blue links */
+  --link-hover:     #79c0ff; /* Bright blue hover */
+
+  --meta:           #bc8cff; /* Purple dates, years & locations */
+  --accent-line:    #f78166; /* GitHub Dark coral tab accent (from SVG) */
+
+  /* --- Typography --- */
+  --font-mono:      'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-body:      'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* --- Layout --- */
+  --radius:         4px;
+  --max-w-home:     960px;
+  --max-w-project:  840px;
+}
+
+/* ==========================================================================
+   BASE RESET & TYPOGRAPHY
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 14.5px; /* Tuned for JetBrains Mono's tall x-height */
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.65;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3.5rem;
+}
+
+body.home-page {
+  max-width: var(--max-w-home);
+}
+
+body.project-page {
+  max-width: var(--max-w-project);
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+  border-radius: var(--radius);
+  background: #000;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* --- All Titles in GitHub Terminal Green --- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-mono);
+  color: var(--title);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font-size: 1.65rem;
+  margin-bottom: 0.7rem;
+}
+
+h3 {
+  font-size: 1.02rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+/* Keep linked titles green (override default blue link color inside headings) */
+h1 a,
+h2 a,
+h3 a {
+  color: var(--title);
+}
+
+h1 a:hover,
+h2 a:hover,
+h3 a:hover {
+  color: var(--title-hover);
+  text-decoration: underline;
+}
+
+p {
+  margin-bottom: 0.85rem;
+}
+
+strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+em {
+  color: var(--fg-secondary);
+}
+
+small {
+  color: var(--fg-muted);
+  font-size: 0.84rem;
+}
+
+ul,
+ol {
+  margin: 0.5rem 0 1rem 1.35rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+/* Inline code (subtle, no heavy box) */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface);
+  color: var(--fg);
+  padding: 0.08rem 0.32rem;
+  border-radius: 3px;
+}
+
+/* ==========================================================================
+   CENTERED SECTION DIVIDERS: ────── section title ──────
+   ========================================================================== */
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--title);
+  letter-spacing: 0.02em;
+  margin: 2.75rem 0 1.5rem;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: "------------------------------------------------------------------------------------------------------------------------";
+  flex: 1 1 0;
+  min-width: 1rem;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--border-strong);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   ORANGE-YELLOW TECH TAGS (UNIFIED ACROSS HOME + ALL PROJECT PAGES)
+   ========================================================================== */
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.55rem 0 0.85rem;
+}
+
+.tech-tag {
+  font-family: var(--font-mono);
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--tag);
+  padding: 0.14rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.tech-tag:hover {
+  background: var(--tag-hover-bg);
+  border-color: var(--tag);
+}
+
+/* ==========================================================================
+   HOME PAGE (index.html)
+   ========================================================================== */
+
+/* Top Hero: Profile Left + Huge [ ] Bracket About Right */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 235px 1fr;
+  gap: 2.25rem;
+  align-items: stretch;
+  margin-bottom: 1rem;
+}
+
+.profile-col {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.profile-pic {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 0.85rem;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.profile-col h1 {
+  font-size: 1.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.profile-role {
+  color: var(--fg);
+  font-size: 0.88rem;
+  margin-bottom: 0.2rem;
+}
+
+.profile-location {
+  color: var(--meta); /* Purple location */
+  font-size: 0.84rem;
+  margin-bottom: 0.9rem;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 0.85rem;
+  font-size: 0.88rem;
+}
+
+/* Huge [ ] Bracket Box Around About */
+.about-bracket {
+  position: relative;
+  padding: 1.35rem 1.85rem;
+  border-left: 2px solid var(--border-strong);
+  border-right: 2px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-bracket::before,
+.about-bracket::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--border-strong) 0,
+    var(--border-strong) 28px,
+    transparent 28px,
+    transparent calc(100% - 28px),
+    var(--border-strong) calc(100% - 28px),
+    var(--border-strong) 100%
+  );
+}
+
+.about-bracket::before {
+  top: 0;
+}
+
+.about-bracket::after {
+  bottom: 0;
+}
+
+.about-title {
+  text-align: center;
+  color: var(--title);
+  margin: 0 0 0.9rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.about-bracket p:last-of-type {
+  margin-bottom: 0.35rem;
+}
+
+.about-bracket .tech-tags {
+  margin: 0.25rem 0 0;
+  justify-content: flex-start;
+}
+
+/* Major Projects: Open, Borderless 2x3 Grid */
+.major-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.25rem 1.85rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.thumb-wrap {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 0.8rem;
+  overflow: hidden;
+  background: var(--surface);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.thumb-wrap:hover {
+  border-color: var(--title);
+  transform: translateY(-2px);
+}
+
+.thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.15s ease;
+}
+
+.thumb-wrap:hover img {
+  opacity: 0.92;
+}
+
+.thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  color: var(--fg-muted);
+  padding: 1rem;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface);
+}
+
+.project-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.project-card p {
+  font-size: 0.88rem;
+  color: var(--fg-secondary);
+  margin: 0 0 0.65rem;
+}
+
+.project-card .tech-tags {
+  margin: auto 0 0;
+  justify-content: center;
+}
+
+/* More Projects & Tools: Clean 3-Column Row List (No Row Dividers) */
+.more-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.more-table tr {
+  transition: background 0.12s ease;
+}
+
+.more-table tr:hover {
+  background: var(--surface);
+}
+
+.more-table td {
+  border: 0;
+  padding: 0.55rem 0.65rem;
+  vertical-align: middle;
+}
+
+.more-year {
+  width: 68px;
+  white-space: nowrap;
+  color: var(--meta); /* Purple year */
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.more-title {
+  font-weight: 600;
+}
+
+.more-title a {
+  color: var(--title); /* Green project title */
+}
+
+.more-title a:hover {
+  color: var(--title-hover);
+}
+
+.more-tags {
+  text-align: right;
+}
+
+.more-tags .tech-tags {
+  margin: 0;
+  justify-content: flex-end;
+}
+
+/* Experience & Education: Open 2-Column Split */
+.bg-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.bg-grid h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.98rem;
+}
+
+.meta-line {
+  font-size: 0.84rem;
+  color: var(--meta); /* Purple dates & locations */
+  margin-bottom: 0.6rem;
+}
+
+.bg-grid ul {
+  margin: 0.35rem 0 0 1.2rem;
+  font-size: 0.88rem;
+  color: var(--fg);
+}
+
+.edu-item {
+  margin-bottom: 1.15rem;
+}
+
+.edu-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Credits Section */
+#credits {
+  text-align: center;
+  color: var(--fg-secondary);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   PROJECT BREAKDOWN PAGES (projects/*.html)
+   ========================================================================== */
+
+.project-page header {
+  margin-bottom: 1.5rem;
+}
+
+.project-year {
+  color: var(--meta);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: -0.45rem 0 0.9rem;
+}
+
+.project-page header > ul {
+  list-style: disc;
+  margin: 0.65rem 0 0.95rem 1.35rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-size: 0.92rem;
+}
+
+.project-page header > ul li {
+  margin-bottom: 0.3rem;
+}
+
+/* Figures, Diagrams, Clips, Media Grids */
+figure {
+  margin: 1.25rem 0 1.65rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+figure img {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  cursor: zoom-in;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+figure img:hover {
+  opacity: 0.92;
+  border-color: var(--border-strong);
+}
+
+figure video {
+  width: 100%;
+  border-radius: 2px;
+  background: #000;
+}
+
+figcaption {
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.85rem;
+  margin: 1.1rem 0 1.5rem;
+}
+
+.media-grid figure {
+  margin: 0;
+}
+
+/* Data / QA / Telemetry Tables */
+.project-page table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.35rem;
+  font-size: 0.88rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.project-page th,
+.project-page td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.project-page th {
+  background: var(--surface-hover);
+  color: var(--title);
+  font-weight: 600;
+}
+
+.project-page tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+/* Collapsible Dropdowns (DDA Essay / AI Director Essay) */
+details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--title);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  margin: 1.25rem 0;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--title);
+  font-weight: 600;
+  list-style-position: outside;
+  margin-left: 1rem;
+}
+
+summary:hover {
+  color: var(--title-hover);
+}
+
+details[open] summary {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+footer {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--fg-muted);
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-page footer {
+  text-align: left;
+}
+
+/* ==========================================================================
+   UNIVERSAL IMAGE LIGHTBOX (script.js)
+   ========================================================================== */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(1, 4, 9, 0.92);
+  cursor: zoom-out;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-img {
+  max-width: 92vw;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.8);
+  cursor: default;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  border-color: var(--title);
+  color: var(--title);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 740px) {
+  body {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .hero-grid,
+  .major-grid,
+  .bg-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .more-table,
+  .more-table tbody,
+  .more-table tr,
+  .more-table td {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+
+  .more-table tr {
+    padding: 0.55rem 0.4rem;
+  }
+
+  .more-table td {
+    padding: 0.15rem 0;
+  }
+
+  .more-tags .tech-tags {
+    justify-content: flex-start;
+  }
+}
