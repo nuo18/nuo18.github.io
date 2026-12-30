@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vedang Kadam — Systems &amp; Tools Programmer</title>
+  <title>vedang kadam — systems &amp; tools programmer</title>
   <style>
-    /* Bare-bones structural layout only for testing — theme styling comes next */
+    /* Bare-bones structural layout only — no theme/colors yet */
     * {
       box-sizing: border-box;
     }
@@ -22,16 +22,31 @@
       height: auto;
       display: block;
     }
-    hr {
-      margin: 2rem 0;
+
+    /* CENTERED SECTION DIVIDERS: ────── section title ────── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: normal;
+      margin: 2.5rem 0 1.5rem;
+    }
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid #999;
     }
 
-    /* TOP PROFILE + ABOUT SPLIT */
+    /* TOP HERO: PROFILE LEFT + HUGE [ ] BRACKET ABOUT RIGHT */
     .hero-grid {
       display: grid;
       grid-template-columns: 230px 1fr;
       gap: 2rem;
-      align-items: start;
+      align-items: stretch;
     }
     .profile-col {
       text-align: center;
@@ -46,7 +61,7 @@
     }
     .profile-col h1 {
       margin: 0 0 0.25rem;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
     }
     .profile-role,
     .profile-location {
@@ -60,24 +75,55 @@
       justify-content: center;
       gap: 0.4rem 0.75rem;
     }
-    .about-col h2 {
-      margin-top: 0;
+
+    /* HUGE [ ] BRACKET BOX AROUND ABOUT */
+    .about-bracket {
+      position: relative;
+      padding: 1.25rem 1.75rem;
+      border-left: 2px solid #000;
+      border-right: 2px solid #000;
+    }
+    /* Top & bottom short horizontal arms forming huge [ and ] */
+    .about-bracket::before,
+    .about-bracket::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(
+        to right,
+        #000 0, #000 26px,
+        transparent 26px, transparent calc(100% - 26px),
+        #000 calc(100% - 26px), #000 100%
+      );
+    }
+    .about-bracket::before {
+      top: 0;
+    }
+    .about-bracket::after {
+      bottom: 0;
+    }
+    .about-title {
+      text-align: center;
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      font-weight: normal;
+    }
+    .about-bracket .tech-tags {
+      justify-content: flex-start;
     }
 
-    /* MAJOR PROJECTS: 2-COLUMN GRID (6 SLOTS) */
+    /* MAJOR PROJECTS: OPEN BORDERLESS 2-COLUMN GRID */
     .major-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
+      gap: 2rem 1.75rem;
     }
     .project-card {
-      border: 1px solid #ccc;
-      padding: 0.85rem;
       display: flex;
       flex-direction: column;
-    }
-    .project-card.wip {
-      border-style: dashed;
+      text-align: center;
     }
     .thumb-wrap {
       display: block;
@@ -106,40 +152,37 @@
     }
     .project-card h3 {
       margin: 0 0 0.35rem;
+      font-size: 1.1rem;
     }
     .project-card p {
       margin: 0 0 0.65rem;
       font-size: 0.95rem;
     }
-    .card-links {
-      margin-top: auto;
-      padding-top: 0.5rem;
-      font-size: 0.92rem;
+    .project-card .tech-tags {
+      justify-content: center;
     }
 
-    /* TECH TAGS (UNIFIED WITH PROJECT PAGES) */
+    /* TECH TAGS (LOWERCASE, UNIFIED WITH PROJECT PAGES) */
     .tech-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.35rem;
-      margin: 0.4rem 0 0.5rem;
+      margin: 0.35rem 0 0.5rem;
     }
     .tech-tag {
       border: 1px solid #333;
       padding: 0.1rem 0.45rem;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      font-size: 0.8rem;
     }
 
-    /* MORE PROJECTS: COMPACT ROW LIST */
+    /* MORE PROJECTS: CLEAN ROW LIST WITH NO ROW DIVIDERS */
     .more-table {
       width: 100%;
       border-collapse: collapse;
     }
     .more-table td {
-      border-bottom: 1px solid #ddd;
-      padding: 0.55rem 0.5rem;
+      border: 0;
+      padding: 0.45rem 0.5rem;
       vertical-align: middle;
     }
     .more-year {
@@ -150,15 +193,15 @@
     .more-title {
       font-weight: bold;
     }
-    .more-tags .tech-tags {
-      margin: 0;
-    }
-    .more-links {
-      white-space: nowrap;
+    .more-tags {
       text-align: right;
     }
+    .more-tags .tech-tags {
+      margin: 0;
+      justify-content: flex-end;
+    }
 
-    /* BACKGROUND: EXPERIENCE + EDUCATION */
+    /* EXPERIENCE & EDUCATION (OPEN 2-COLUMN SPLIT) */
     .bg-grid {
       display: grid;
       grid-template-columns: 1.4fr 1fr;
@@ -185,7 +228,7 @@
       text-align: center;
       font-size: 0.9rem;
       color: #444;
-      margin-top: 2rem;
+      margin-top: 3rem;
     }
 
     @media (max-width: 720px) {
@@ -203,283 +246,237 @@
         text-align: left;
       }
       .more-table tr {
-        padding: 0.6rem 0;
-        border-bottom: 1px solid #ddd;
+        padding: 0.5rem 0;
       }
       .more-table td {
-        border: 0;
         padding: 0.15rem 0;
+      }
+      .more-tags .tech-tags {
+        justify-content: flex-start;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- HERO: PROFILE LEFT + ABOUT & CORE STACK RIGHT -->
+  <!-- HERO: PROFILE LEFT + HUGE [ ] ABOUT RIGHT -->
   <header class="hero-grid">
     <div class="profile-col">
-      <img src="assets/profile.png" alt="Vedang Kadam profile photo" class="profile-pic">
-      <h1>Vedang Kadam</h1>
-      <p class="profile-role">Systems &amp; Tools Programmer &middot; UE5 C++</p>
-      <p class="profile-location">UK &middot; Open to Relocation</p>
+      <img src="assets/profile.png" alt="vedang kadam profile photo" class="profile-pic">
+      <h1>vedang kadam</h1>
+      <p class="profile-role">systems &amp; tools programmer &middot; ue5 c++</p>
+      <p class="profile-location">uk &middot; open to relocation</p>
 
-      <nav class="profile-links" aria-label="Primary links">
-        <a href="https://github.com/nuo18" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/nuo18/" target="_blank" rel="noopener">LinkedIn</a>
-        <!-- Verify exact filename in assets/: CV-Programmer-VedangKadam.pdf or Vedang_Kadam_Resume.pdf -->
-        <a href="assets/CV-Programmer-VedangKadam.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-        <a href="mailto:YOUR_EMAIL_HERE">Email</a>
+      <nav class="profile-links" aria-label="primary links">
+        <a href="https://github.com/nuo18" target="_blank" rel="noopener">github</a>
+        <a href="https://www.linkedin.com/in/nuo18/" target="_blank" rel="noopener">linkedin</a>
+        <!-- verify filename in assets/: CV-Programmer-VedangKadam.pdf or Vedang_Kadam_Resume.pdf -->
+        <a href="assets/CV-Programmer-VedangKadam.pdf" target="_blank" rel="noopener">cv (pdf)</a>
+        <a href="mailto:YOUR_EMAIL_HERE">email</a>
       </nav>
     </div>
 
-    <div class="about-col">
-      <h2>About</h2>
-      <!-- TODO: Replace placeholder bio below with your own copy -->
+    <div class="about-bracket">
+      <h2 class="about-title">[ about ]</h2>
+      <!-- TODO: replace placeholder bio below with your own copy -->
       <p>
-        [Your custom About text goes here &mdash; 3&ndash;4 crisp lines covering First-Class (Hons) Games Development, UE5 C++ systems &amp; tools engineering, 23-person Tech Lead production experience, and Python automation at Bleezur.ai.]
+        [your custom about text goes here &mdash; 3&ndash;4 crisp lines covering first-class (hons) games development, ue5 c++ systems &amp; tools engineering, 23-person tech lead production experience, and python automation at bleezur.ai.]
       </p>
 
-      <p><strong>Core Stack</strong></p>
+      <p><strong>core stack</strong></p>
       <div class="tech-tags">
-        <span class="tech-tag">C++</span>
-        <span class="tech-tag">Unreal Engine 5</span>
-        <span class="tech-tag">C#</span>
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">Git / Git LFS</span>
-        <span class="tech-tag">PCG</span>
-        <span class="tech-tag">Linux</span>
+        <span class="tech-tag">c++</span>
+        <span class="tech-tag">unreal engine 5</span>
+        <span class="tech-tag">c#</span>
+        <span class="tech-tag">python</span>
+        <span class="tech-tag">git / git lfs</span>
+        <span class="tech-tag">pcg</span>
+        <span class="tech-tag">linux</span>
       </div>
     </div>
   </header>
 
-  <hr>
-
   <main>
 
-    <!-- MAJOR PROJECTS (6 SLOTS — 2x3 STATIC THUMBNAIL GRID) -->
+    <!-- MAJOR PROJECTS (6 SLOTS — OPEN BORDERLESS 2x3 GRID) -->
     <section id="major-projects">
-      <h2>Major Projects</h2>
+      <h2 class="section-divider">major projects</h2>
 
       <div class="major-grid">
 
         <!-- 1. RESERVED SLOT: UE5 C++ / MCP EDITOR TOOL (IN PROGRESS) -->
-        <article class="project-card wip">
+        <article class="project-card">
           <div class="thumb-wrap">
-            <!-- Replace with <img src="assets/thumbs/mcp-tool.png" alt="..."> once ready -->
-            <div class="thumb-placeholder">[In Progress] UE5 C++ / MCP Editor Tool &mdash; Slot #1</div>
+            <!-- replace with <img src="assets/thumbs/mcp-tool.png" alt="..."> once ready -->
+            <div class="thumb-placeholder">[in progress] ue5 c++ / mcp editor tool</div>
           </div>
-          <h3>UE5 C++ / MCP Editor Tool <em>(In Progress)</em></h3>
-          <p>Native Unreal Engine 5 C++ editor plugin and MCP tooling integration currently in active development.</p>
+          <h3>ue5 c++ / mcp editor tool <em>(in progress)</em></h3>
+          <p>native unreal engine 5 c++ editor plugin and mcp tooling integration currently in active development.</p>
           <div class="tech-tags">
-            <span class="tech-tag">UE5</span>
-            <span class="tech-tag">C++</span>
-            <span class="tech-tag">MCP</span>
-            <span class="tech-tag">Editor Tools</span>
-          </div>
-          <div class="card-links">
-            <span>Breakdown coming soon</span>
+            <span class="tech-tag">ue5</span>
+            <span class="tech-tag">c++</span>
+            <span class="tech-tag">mcp</span>
+            <span class="tech-tag">editor tools</span>
           </div>
         </article>
 
         <!-- 2. UE5 C++ DDA & TELEMETRY SYSTEMS STUDY -->
         <article class="project-card">
           <a href="projects/ue5-cpp-dda-telemetry.html" class="thumb-wrap">
-            <img src="assets/thumbs/dda-telemetry.png" alt="UE5 C++ DDA and Telemetry Systems Study thumbnail">
+            <img src="assets/thumbs/dda-telemetry.png" alt="dda and telemetry systems study thumbnail">
           </a>
-          <h3><a href="projects/ue5-cpp-dda-telemetry.html">DDA &amp; Telemetry Systems Study</a></h3>
-          <p>UE5.6 C++ twin-stick testbed and telemetry logger proving between-run DDA cuts clear-time variance by 56% (n = 16, First-Class).</p>
+          <h3><a href="projects/ue5-cpp-dda-telemetry.html">dda &amp; telemetry systems study</a></h3>
+          <p>ue5.6 c++ twin-stick testbed and telemetry logger cutting clear-time variance by 56% (n = 16, first-class).</p>
           <div class="tech-tags">
-            <span class="tech-tag">UE5.6</span>
-            <span class="tech-tag">C++</span>
-            <span class="tech-tag">DDA</span>
-            <span class="tech-tag">Telemetry</span>
-          </div>
-          <div class="card-links">
-            <a href="projects/ue5-cpp-dda-telemetry.html">Breakdown</a> &middot;
-            <a href="#TODO-ADD-DDA-GITHUB">GitHub</a>
+            <span class="tech-tag">ue5.6</span>
+            <span class="tech-tag">c++</span>
+            <span class="tech-tag">dda</span>
+            <span class="tech-tag">telemetry</span>
           </div>
         </article>
 
         <!-- 3. DUNGEON CLASH -->
         <article class="project-card">
           <a href="projects/dungeon-clash.html" class="thumb-wrap">
-            <img src="assets/thumbs/dungeon-clash.png" alt="Dungeon Clash 2.5D Platform Fighter thumbnail">
+            <img src="assets/thumbs/dungeon-clash.png" alt="dungeon clash thumbnail">
           </a>
-          <h3><a href="projects/dungeon-clash.html">Dungeon Clash</a></h3>
-          <p>Tech Lead for a 23-person UE5 platform fighter &mdash; Git LFS pipeline, deterministic knockback, Anim-Notify buffering, and n = 46 playtest iteration.</p>
+          <h3><a href="projects/dungeon-clash.html">dungeon clash</a></h3>
+          <p>tech lead for a 23-person ue5 platform fighter &mdash; git lfs pipeline, deterministic knockback, anim-notify buffering, and n = 46 playtest.</p>
           <div class="tech-tags">
-            <span class="tech-tag">UE5</span>
-            <span class="tech-tag">Blueprints</span>
-            <span class="tech-tag">Combat Systems</span>
-            <span class="tech-tag">Git LFS</span>
-          </div>
-          <div class="card-links">
-            <a href="projects/dungeon-clash.html">Breakdown</a> &middot;
-            <a href="https://github.com/nuo18/collab_9" target="_blank" rel="noopener">GitHub</a> &middot;
-            <a href="https://whaled-beach.itch.io/dungeon-clash" target="_blank" rel="noopener">Itch.io</a>
+            <span class="tech-tag">ue5</span>
+            <span class="tech-tag">blueprints</span>
+            <span class="tech-tag">combat systems</span>
+            <span class="tech-tag">git lfs</span>
           </div>
         </article>
 
         <!-- 4. UE5 C++ FPS GAMEPLAY FRAMEWORK -->
         <article class="project-card">
           <a href="projects/ue5-cpp-fps-framework.html" class="thumb-wrap">
-            <img src="assets/thumbs/cpp-fps.png" alt="UE5 C++ FPS Gameplay Framework thumbnail">
+            <img src="assets/thumbs/cpp-fps.png" alt="ue5 c++ fps gameplay framework thumbnail">
           </a>
-          <h3><a href="projects/ue5-cpp-fps-framework.html">UE5 C++ FPS Gameplay Framework</a></h3>
-          <p>Pure C++ gameplay architecture with decoupled <code>IInputable</code> Enhanced Input, designer-safe <code>UPROPERTY</code> APIs, and Behavior Tree AI.</p>
+          <h3><a href="projects/ue5-cpp-fps-framework.html">ue5 c++ fps gameplay framework</a></h3>
+          <p>pure c++ gameplay architecture with decoupled <code>IInputable</code> enhanced input, designer-safe <code>UPROPERTY</code> apis, and behavior tree ai.</p>
           <div class="tech-tags">
-            <span class="tech-tag">UE5</span>
-            <span class="tech-tag">C++</span>
-            <span class="tech-tag">Interfaces</span>
-            <span class="tech-tag">Behavior Trees</span>
-          </div>
-          <div class="card-links">
-            <a href="projects/ue5-cpp-fps-framework.html">Breakdown</a> &middot;
-            <a href="#TODO-ADD-FPS-GITHUB">GitHub</a>
+            <span class="tech-tag">ue5</span>
+            <span class="tech-tag">c++</span>
+            <span class="tech-tag">interfaces</span>
+            <span class="tech-tag">behavior trees</span>
           </div>
         </article>
 
         <!-- 5. PCG SPACE CREATOR -->
         <article class="project-card">
           <a href="projects/pcg-space-creator.html" class="thumb-wrap">
-            <img src="assets/thumbs/pcg-space.png" alt="PCG Space Creator UE5 Editor Toolset thumbnail">
+            <img src="assets/thumbs/pcg-space.png" alt="pcg space creator thumbnail">
           </a>
-          <h3><a href="projects/pcg-space-creator.html">PCG Space Creator</a></h3>
-          <p>7 modular UE5 editor tools (~200 exposed parameters) for planets, spline asteroid belts, Niagara galaxies, and a 19-case QA matrix.</p>
+          <h3><a href="projects/pcg-space-creator.html">pcg space creator</a></h3>
+          <p>7 modular ue5 editor tools (~200 exposed parameters) for planets, spline asteroid belts, niagara galaxies, and a 19-case qa matrix.</p>
           <div class="tech-tags">
-            <span class="tech-tag">UE5</span>
-            <span class="tech-tag">PCG</span>
-            <span class="tech-tag">Blueprints</span>
-            <span class="tech-tag">Tools</span>
-          </div>
-          <div class="card-links">
-            <a href="projects/pcg-space-creator.html">Breakdown</a> &middot;
-            <a href="https://github.com/nuo18/PCG_Year3" target="_blank" rel="noopener">GitHub</a>
+            <span class="tech-tag">ue5</span>
+            <span class="tech-tag">pcg</span>
+            <span class="tech-tag">blueprints</span>
+            <span class="tech-tag">tools</span>
           </div>
         </article>
 
         <!-- 6. GAME AI FRAMEWORK -->
         <article class="project-card">
           <a href="projects/game-ai-framework.html" class="thumb-wrap">
-            <img src="assets/thumbs/game-ai.png" alt="Game AI Framework Unity C# thumbnail">
+            <img src="assets/thumbs/game-ai.png" alt="game ai framework thumbnail">
           </a>
-          <h3><a href="projects/game-ai-framework.html">Game AI Framework</a></h3>
-          <p>From-scratch Unity C# testbed (100% grade) with custom 2D vector math, 9 steering behaviors, Dijkstra/A*/JPS grid search, and priority FSM.</p>
+          <h3><a href="projects/game-ai-framework.html">game ai framework</a></h3>
+          <p>from-scratch unity c# testbed (100% grade) with custom 2d vector math, 9 steering behaviors, dijkstra/a*/jps grid search, and priority fsm.</p>
           <div class="tech-tags">
-            <span class="tech-tag">Unity</span>
-            <span class="tech-tag">C#</span>
-            <span class="tech-tag">Steering</span>
-            <span class="tech-tag">Pathfinding</span>
-          </div>
-          <div class="card-links">
-            <a href="projects/game-ai-framework.html">Breakdown</a> &middot;
-            <a href="#TODO-ADD-AI-GITHUB">GitHub</a>
+            <span class="tech-tag">unity</span>
+            <span class="tech-tag">c#</span>
+            <span class="tech-tag">steering</span>
+            <span class="tech-tag">pathfinding</span>
           </div>
         </article>
 
       </div>
     </section>
 
-    <hr>
-
-    <!-- MORE PROJECTS & OPEN-SOURCE TOOLS (COMPACT SCALABLE ROW LIST) -->
+    <!-- MORE PROJECTS & TOOLS (NO ROW DIVIDERS; 3-COL: YEAR | TITLE | RIGHT-ALIGNED TAGS) -->
     <section id="more-projects">
-      <h2>More Projects &amp; Tools</h2>
+      <h2 class="section-divider">more projects &amp; tools</h2>
 
       <table class="more-table">
         <tbody>
           <tr>
-            <td class="more-year">2025</td>
-            <td class="more-title"><a href="projects/rhythm-drift.html">Rhythm Drift</a></td>
+            <td class="more-year">2026</td>
+            <td class="more-title"><a href="https://github.com/nuo18/continue-chess" target="_blank" rel="noopener">continue chess</a></td>
             <td class="more-tags">
               <div class="tech-tags">
-                <span class="tech-tag">UE5</span>
-                <span class="tech-tag">PCG</span>
-                <span class="tech-tag">UMG</span>
+                <span class="tech-tag">oss</span>
+                <span class="tech-tag">javascript</span>
+                <span class="tech-tag">chrome ext</span>
+                <span class="tech-tag">tools</span>
               </div>
             </td>
-            <td class="more-links">
-              <a href="projects/rhythm-drift.html">Breakdown</a> &middot;
-              <a href="#TODO-ADD-RHYTHM-GITHUB">GitHub</a>
+          </tr>
+
+          <tr>
+            <td class="more-year">2026</td>
+            <td class="more-title"><a href="https://github.com/nuo18/plainwidgets" target="_blank" rel="noopener">plainwidgets</a></td>
+            <td class="more-tags">
+              <div class="tech-tags">
+                <span class="tech-tag">oss</span>
+                <span class="tech-tag">kde plasma 6</span>
+                <span class="tech-tag">qml / qt6</span>
+                <span class="tech-tag">linux</span>
+              </div>
             </td>
           </tr>
 
           <tr>
             <td class="more-year">2025</td>
-            <td class="more-title"><a href="projects/leviathans-gauntlet.html">Leviathan&rsquo;s Gauntlet</a></td>
+            <td class="more-title"><a href="projects/rhythm-drift.html">rhythm drift</a></td>
             <td class="more-tags">
               <div class="tech-tags">
-                <span class="tech-tag">UE5</span>
-                <span class="tech-tag">Blueprints</span>
-                <span class="tech-tag">Gameplay</span>
+                <span class="tech-tag">ue5</span>
+                <span class="tech-tag">pcg</span>
+                <span class="tech-tag">umg</span>
               </div>
-            </td>
-            <td class="more-links">
-              <a href="projects/leviathans-gauntlet.html">Breakdown</a> &middot;
-              <a href="https://github.com/JackSlaski/Collab-Group-18-Game" target="_blank" rel="noopener">GitHub</a>
             </td>
           </tr>
 
           <tr>
             <td class="more-year">2025</td>
-            <td class="more-title"><a href="projects/vr-arcade.html">VR Arcade Experience</a></td>
+            <td class="more-title"><a href="projects/leviathans-gauntlet.html">leviathan&rsquo;s gauntlet</a></td>
             <td class="more-tags">
               <div class="tech-tags">
-                <span class="tech-tag">UE5</span>
-                <span class="tech-tag">OpenXR</span>
-                <span class="tech-tag">VR</span>
+                <span class="tech-tag">ue5</span>
+                <span class="tech-tag">blueprints</span>
+                <span class="tech-tag">gameplay</span>
               </div>
-            </td>
-            <td class="more-links">
-              <a href="projects/vr-arcade.html">Breakdown</a> &middot;
-              <a href="https://github.com/nuo18/Year2_ES_VR" target="_blank" rel="noopener">GitHub</a>
             </td>
           </tr>
 
           <tr>
-            <td class="more-year">OSS</td>
-            <td class="more-title"><a href="https://github.com/nuo18/continue-chess" target="_blank" rel="noopener">Continue Chess</a></td>
+            <td class="more-year">2025</td>
+            <td class="more-title"><a href="projects/vr-arcade.html">vr arcade experience</a></td>
             <td class="more-tags">
               <div class="tech-tags">
-                <span class="tech-tag">JavaScript</span>
-                <span class="tech-tag">Chrome Ext</span>
-                <span class="tech-tag">Tools</span>
+                <span class="tech-tag">ue5</span>
+                <span class="tech-tag">openxr</span>
+                <span class="tech-tag">vr</span>
               </div>
-            </td>
-            <td class="more-links">
-              <a href="https://github.com/nuo18/continue-chess" target="_blank" rel="noopener">GitHub</a> &middot;
-              <a href="https://www.youtube.com/watch?v=BeJwIAUQkSU" target="_blank" rel="noopener">Demo</a>
-            </td>
-          </tr>
-
-          <tr>
-            <td class="more-year">OSS</td>
-            <td class="more-title"><a href="https://github.com/nuo18/plainwidgets" target="_blank" rel="noopener">PlainWidgets</a></td>
-            <td class="more-tags">
-              <div class="tech-tags">
-                <span class="tech-tag">KDE Plasma 6</span>
-                <span class="tech-tag">QML / Qt6</span>
-                <span class="tech-tag">Linux</span>
-              </div>
-            </td>
-            <td class="more-links">
-              <a href="https://github.com/nuo18/plainwidgets" target="_blank" rel="noopener">GitHub</a>
             </td>
           </tr>
         </tbody>
       </table>
     </section>
 
-    <hr>
-
-    <!-- BACKGROUND: EXPERIENCE + EDUCATION -->
+    <!-- EXPERIENCE & EDUCATION -->
     <section id="background">
-      <h2>Experience &amp; Education</h2>
+      <h2 class="section-divider">experience &amp; education</h2>
 
       <div class="bg-grid">
         <div>
-          <h3>Software Intern &mdash; Bleezur.ai</h3>
-          <p class="meta-line">April 2023 &ndash; September 2023 &middot; Karlsruhe, Germany</p>
+          <h3>software intern &mdash; bleezur.ai</h3>
+          <p class="meta-line">april 2023 &ndash; september 2023 &middot; karlsruhe, germany</p>
           <ul>
             <li>Automated repetitive client-data workflows in Python, saving the engineering team ~10 hours per week.</li>
             <li>Built Python web-scraping pipelines that increased data collection efficiency by 30%.</li>
@@ -489,21 +486,26 @@
 
         <div>
           <div class="edu-item">
-            <h3>BSc (Hons) Games Development</h3>
-            <p class="meta-line">Staffordshire University &middot; 2023 &ndash; 2026 &middot; First-Class (Hons)</p>
+            <h3>bsc (hons) games development</h3>
+            <p class="meta-line">staffordshire university &middot; 2023 &ndash; 2026 &middot; first-class (hons)</p>
           </div>
 
           <div class="edu-item">
-            <h3>International Baccalaureate Diploma</h3>
-            <p class="meta-line">St. Andrews International School Bangkok &middot; 2021 &ndash; 2023</p>
+            <h3>international baccalaureate diploma</h3>
+            <p class="meta-line">st. andrews international school bangkok &middot; 2021 &ndash; 2023</p>
           </div>
         </div>
       </div>
     </section>
 
-  </main>
+    <!-- CREDITS -->
+    <section id="credits">
+      <h2 class="section-divider">credits</h2>
+      <!-- TODO: add your inspirations, fonts, color themes, or acknowledgements here -->
+      <p>[add credits here]</p>
+    </section>
 
-  <hr>
+  </main>
 
   <footer>
     <p>&copy; nuo18 &middot; portfolio</p>

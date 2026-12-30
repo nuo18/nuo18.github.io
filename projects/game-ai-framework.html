@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Game AI Framework — Technical Breakdown</title>
   <style>
-    /* Bare-bones layout only for testing — theme styling comes later */
+    /* Bare-bones structural layout only — no theme/colors yet */
     body {
       max-width: 820px;
       margin: 2rem auto;
@@ -49,6 +49,25 @@
       text-align: left;
       vertical-align: top;
     }
+
+    /* CENTERED SECTION DIVIDERS: ────── systems & tools ────── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: normal;
+      margin: 2.25rem 0 1.25rem;
+    }
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid #999;
+    }
+
     .tech-tags {
       display: flex;
       flex-wrap: wrap;
@@ -59,8 +78,6 @@
       border: 1px solid #333;
       padding: 0.15rem 0.5rem;
       font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
     .media-grid {
       display: grid;
@@ -80,16 +97,14 @@
       cursor: pointer;
       font-weight: bold;
     }
-    hr {
-      margin: 1.75rem 0;
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ccc;
     }
   </style>
 </head>
 <body>
-
-  <nav>
-    <p><a href="../index.html">&larr; Back to Portfolio</a></p>
-  </nav>
 
   <!-- 1. HEADER & SHOWCASE -->
   <header>
@@ -99,21 +114,21 @@
     </p>
 
     <ul>
-      <li><strong>Links:</strong>
-        <a href="#TODO-ADD-GITHUB-LINK">GitHub C# Scripts (Add Link)</a> |
-        <a href="https://www.youtube.com/watch?v=FWeBi40s8GY" target="_blank" rel="noopener">Video Showcase</a>
+      <li><strong>links:</strong>
+        <a href="#TODO-ADD-GITHUB-LINK">github c# scripts (add link)</a> |
+        <a href="https://www.youtube.com/watch?v=FWeBi40s8GY" target="_blank" rel="noopener">video showcase</a>
       </li>
-      <li><strong>Role:</strong> Solo Developer (6 Weeks)</li>
-      <li><strong>Grade:</strong> 100%</li>
+      <li><strong>role:</strong> Solo Developer (6 Weeks)</li>
+      <li><strong>grade:</strong> 100%</li>
     </ul>
 
     <div class="tech-tags">
-      <span class="tech-tag">Unity</span>
-      <span class="tech-tag">C#</span>
-      <span class="tech-tag">Game AI</span>
-      <span class="tech-tag">Steering</span>
-      <span class="tech-tag">Pathfinding</span>
-      <span class="tech-tag">FSM</span>
+      <span class="tech-tag">unity</span>
+      <span class="tech-tag">c#</span>
+      <span class="tech-tag">game ai</span>
+      <span class="tech-tag">steering</span>
+      <span class="tech-tag">pathfinding</span>
+      <span class="tech-tag">fsm</span>
     </div>
 
     <figure>
@@ -127,13 +142,11 @@
     </figure>
   </header>
 
-  <hr>
-
-  <main>
+<main>
 
     <!-- 2. SYSTEMS & TOOLS -->
     <section id="systems-tools">
-      <h2>Systems &amp; Tools</h2>
+      <h2 class="section-divider">systems &amp; tools</h2>
 
       <h3>1. Custom 2D Vector Math Foundation</h3>
       <p><strong>Problem:</strong> Relying blindly on built-in engine helpers hides floating-point edge cases (<code>NaN</code> propagation on zero vectors or out-of-range <code>acos</code> inputs) during multi-agent steering.</p>
@@ -191,11 +204,9 @@
       </figure>
     </section>
 
-    <hr>
-
-    <!-- 3. TESTING & QA -->
+<!-- 3. TESTING & QA -->
     <section id="testing-qa">
-      <h2>Testing &amp; Pathfinding Benchmarks</h2>
+      <h2 class="section-divider">testing &amp; pathfinding benchmarks</h2>
       <p>
         Implemented priority-queue grid search supporting toggleable diagonal movement (orthogonal cost <code>1.0</code>, diagonal <code>&radic;2 &asymp; 1.41</code>) and strict corner-cutting prevention around tight wall edges.
       </p>
@@ -244,11 +255,9 @@
       </details>
     </section>
 
-    <hr>
-
-    <!-- 4. WHAT I'D REFACTOR -->
+<!-- 4. WHAT I'D REFACTOR -->
     <section id="refactor">
-      <h2>What I&rsquo;d Refactor</h2>
+      <h2 class="section-divider">what i&rsquo;d refactor</h2>
       <ol>
         <li><strong>Fix JPS Forced-Neighbor Edge Cases:</strong> Resolve diagonal corner-transition bugs in the experimental Jump Point Search solver and add automated grid regression tests verifying JPS path lengths match A*.</li>
         <li><strong>Spatial Partitioning for Mass Flocking:</strong> Replace O(n&sup2;) neighbor checks with a uniform spatial hash grid so flocking scales cleanly to hundreds of agents.</li>
@@ -258,10 +267,8 @@
 
   </main>
 
-  <hr>
-
-  <footer>
-    <p><a href="../index.html">&larr; Back to Portfolio</a></p>
+<footer>
+    <p><a href="../index.html">&larr; back to portfolio</a></p>
   </footer>
 
 </body>
