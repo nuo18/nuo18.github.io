@@ -68,7 +68,7 @@ body {
   color: var(--fg);
   line-height: 1.65;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 3.5rem;
+  padding: 2.5rem 1.25rem 0;
 }
 
 body.home-page {
@@ -512,6 +512,28 @@ code {
   font-size: 0.9rem;
 }
 
+#credits p {
+  margin-bottom: 0.4rem;
+}
+
+#credits p:last-child {
+  margin-bottom: 0;
+}
+
+.credits-gif {
+  margin: 1.5rem 0 0;
+}
+
+.credits-gif img {
+  margin: 0 auto;
+  cursor: default;
+}
+
+.credits-gif img:hover {
+  opacity: 1;
+  border-color: var(--border);
+}
+
 /* ==========================================================================
    PROJECT BREAKDOWN PAGES (projects/*.html)
    ========================================================================== */
@@ -648,8 +670,12 @@ footer {
   font-size: 0.86rem;
   color: var(--fg-muted);
   margin-top: 3rem;
-  padding-top: 1.25rem;
+  padding: 1.15rem 0;
   border-top: 1px solid var(--border);
+}
+
+footer p {
+  margin-bottom: 0;
 }
 
 .project-page footer {
@@ -722,7 +748,7 @@ footer {
 
 @media (max-width: 740px) {
   body {
-    padding: 1.5rem 1rem 2.5rem;
+    padding: 1.5rem 1rem 0;
   }
 
   .hero-grid,

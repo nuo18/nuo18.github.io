@@ -16,7 +16,9 @@
     <h1>Dungeon Clash &mdash; 2.5D Platform Fighter</h1>
     <p class="project-year">2026</p>
     <p>
-      1v1 local multiplayer platform fighter built in UE5 Blueprints. As Tech Lead across a 23-person studio, I architected the Git LFS pipeline, deterministic knockback/combat framework, dynamic shared camera, and packaged QA builds (n = 46 lab playtest; 65 total entries).
+      A 1v1 local multiplayer platform fighter built in UE5 Blueprints, featuring Smash-inspired combat and gameplay. 
+      As Tech Lead across a 23-person studio, I managed the Git LFS pipeline, deterministic knockback/combat framework, 
+      dynamic shared camera, and packaged QA builds (n = 46 lab playtest; 65 total entries).
     </p>
 
     <ul>
@@ -25,8 +27,8 @@
         <a href="https://whaled-beach.itch.io/dungeon-clash" target="_blank" rel="noopener">itch.io</a> |
         <a href="https://www.youtube.com/watch?v=BH66WiEdHOg" target="_blank" rel="noopener">full playthrough</a>
       </li>
-      <li><strong>role:</strong> Tech Lead &amp; Systems Programmer (4-person Tech sub-team / 23-person studio)</li>
-      <li><strong>timeline:</strong> 8&ndash;9 Weeks (1-week Agile/SCRUM sprints)</li>
+      <li><strong>role:</strong> Tech Lead &amp; Systems Programmer (5-person Tech sub-team / 23-person studio)</li>
+      <li><strong>timeline:</strong> 12 Weeks (1-week Agile/SCRUM sprints)</li>
     </ul>
 
     <div class="tech-tags">
@@ -45,7 +47,7 @@
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen>
       </iframe>
-      <figcaption>Gameplay trailer (UE5 Blueprints, controller-first 1v1 local multiplayer).</figcaption>
+      <figcaption>Gameplay trailer</figcaption>
     </figure>
   </header>
 
@@ -55,62 +57,75 @@
     <section id="systems-tools">
       <h2 class="section-divider">[ systems &amp; tools ]</h2>
 
-      <h3>1. Git LFS Pipeline &amp; Binary Conflict Prevention</h3>
-      <p><strong>Problem:</strong> Binary <code>.uasset</code> files cannot auto-merge in Git, risking constant overwrites on core Blueprints like <code>BP_CharacterBase</code> across 23 developers.</p>
-      <ul>
-        <li>Set up folder/naming conventions, Git LFS tracking, and a 3-tier branch workflow (<code>main</code> &rarr; <code>development</code> &rarr; feature PRs) before Week 1.</li>
-        <li>Assigned strict per-Blueprint ownership across the 4 programmers with mandatory <em>Fix Up Redirectors</em> prior to PRs, integrating 95 commits / 414 files by Week 5 and shipping standalone builds for non-engine testers.</li>
-      </ul>
+      <h3>Git LFS Pipeline &amp; Binary Conflicts</h3>
+      <p>
+        Unreal <code>.uasset</code> files are binary, which means Git can not auto-merge them. With 23 people in one repo, two devs editing <code>BP_CharacterBase</code> at the same time would have messed up our builds immediately.
+      </p>
+      <p>
+        Before Week 1, I set up Git LFS, our folder and naming conventions, and a <code>main</code> &rarr; <code>development</code> &rarr; feature PR workflow. I split ownership per Blueprint across the tech team and made <em>Fix Up Redirectors</em> mandatory before every PR, which let me merge 95 commits (414 files) into <code>main</code> by Week 5 and package standalone builds so testers did not need Unreal installed.
+      </p>
       <figure>
         <img src="../assets/dungeon-clash/image2-github-pr4-week5.png" alt="GitHub PR #4 Ready for Week 5">
-        <figcaption>PR #4 milestone merge (95 commits / 414 changed files) into <code>main</code> (PDF p. 74).</figcaption>
+        <figcaption>PR #4 milestone merge (95 commits / 414 changed files) into <code>main</code>.</figcaption>
       </figure>
 
-      <h3>2. Deterministic Knockback &amp; Interface-Driven Combat</h3>
-      <p><strong>Problem:</strong> Standard <code>AddImpulse</code> physics depend on mass and prior momentum, breaking predictable platform-fighter launch arcs.</p>
-      <ul>
-        <li>Implemented a Smash-style velocity solver using <code>LaunchCharacter</code> (<code>XYOverride = true</code>, <code>ZOverride = true</code>) so trajectories scale consistently with damage percentage.</li>
-        <li>Routed impact payloads through <code>BPI_PlayerInteractions</code> so knockback computes locally on the receiving character with zero hard casting.</li>
-      </ul>
+      <h3>Deterministic Knockback &amp; Interface Combat</h3>
+      <p>
+        Standard Unreal physics (<code>AddImpulse</code>) is complicated and often times random as it depends on mass and existing momentum. This could lead to the knockback feeling inconsistent which is a big no for platform-fighters like ours.
+      </p>
+      <figure>
+        <img src="../assets/dungeon-clash/smash-bros-study-1.png" alt="Super Smash Bros. knockback formula and 100% vs 150% launch arc comparison">
+        <figcaption>Smash Bros. knockback formula &amp; launch arc scaling (100% vs 150%).</figcaption>
+      </figure>
+      <p>
+        I looked at how <em>Super Smash Bros.</em> scales launch arcs and built a deterministic knockback system using <code>LaunchCharacter</code> with both <code>XYOverride</code> and <code>ZOverride</code> enabled so hits scale cleanly with damage percentage every time.
+      </p>
+      <figure>
+        <img src="../assets/dungeon-clash/smash-bros-study-2.png" alt="Hit point, direction, and angle breakdown mapped to UE5 LaunchCharacter node">
+        <figcaption>Hit point, direction, and angle mapped to <code>LaunchCharacter</code>.</figcaption>
+      </figure>
+      <p>
+        To avoid hard casting between fighters, I routed all impact data through <code>BPI_PlayerInteractions</code> so the receiving character computes its own knockback locally.
+      </p>
       <figure>
         <img src="../assets/dungeon-clash/image3-knockback-interface-graph.png" alt="BPI_PlayerInteractions knockback interface and scaling Blueprint graph">
-        <figcaption>Deterministic knockback solver &amp; <code>BPI_PlayerInteractions</code> Blueprint graph in <code>BP_CharacterBase</code> (PDF p. 44).</figcaption>
+        <figcaption>Deterministic knockback solver &amp; <code>BPI_PlayerInteractions</code> Blueprint graph in <code>BP_CharacterBase</code>.</figcaption>
       </figure>
       <figure>
-        <video controls loop muted playsinline>
-          <source src="../assets/dungeon-clash/clip1-knockback-scaling.mp4" type="video/mp4">
-          Your browser does not support HTML5 video.
-        </video>
-        <figcaption>Damage percentage scaling deterministic knockback distance (Week 2 clip).</figcaption>
+        <iframe
+          src="https://www.youtube.com/embed/51cWsJon4jU"
+          title="Dungeon Clash Knockback Scaling"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+        <figcaption>Damage percentage scaling deterministic knockback distance.</figcaption>
       </figure>
 
-      <h3>3. Modular Attack Framework &amp; Anim-Notify Buffering</h3>
-      <p><strong>Problem:</strong> Designers needed to tune moves without editing core logic, and Week 5 playtesting rated Combat Feel 3.07/5 due to sluggish animation lock.</p>
-      <ul>
-        <li>Built a reusable <code>Attack</code> function paired with a <code>PlayAnimation</code> Macro (bypassing UE5&rsquo;s restriction on latent <code>Play Montage</code> nodes inside Functions).</li>
-        <li>Drove hitboxes, VFX/SFX, and input-buffer windows from Montage Animation Notifies (<code>Attack</code>, <code>Buffer</code>), added a timestamp-gated 3-hit combo, and scaled hit-stun <code>PlayRate</code> inversely with force via <code>MapRangeClamped</code>.</li>
-      </ul>
+      <h3>Modular Attack Framework &amp; Input Buffering</h3>
+      <p>
+        Designers need to tweak frame data and hitboxes without digging through Blueprint graphs or without understanding how the underlying physics or maths work. Our Week 5 playtest flagged that combat felt sluggish and animation-locked (3.07/5) and hence we really needed to bring designers on to the development process now.
+      </p>
+      <p>
+        I built a reusable <code>Attack</code> function paired with a <code>PlayAnimation</code> Macro&mdash;using a Macro specifically because UE5 Functions block latent nodes like <code>Play Montage</code>. From there, I drove hitboxes, VFX/SFX, and input-buffer windows directly off Montage Animation Notifies (<code>Attack</code>, <code>Buffer</code>), added a timestamp-gated 3-hit combo, and scaled hit-stun <code>PlayRate</code> inversely with incoming force via <code>MapRangeClamped</code>.
+      </p>
+      <p>
+        With this system in place, designers can hand pick the exact timings when an attack should fire and for how long.
+      </p>
       <figure>
         <img src="../assets/dungeon-clash/image4-montage-anim-notifies.png" alt="Montage Timeline showing Attack, Sound, and Buffer Anim Notifies">
-        <figcaption>Visual frame-data authoring via Montage Animation Notifies (PDF p. 77 or p. 79).</figcaption>
-      </figure>
-      <figure>
-        <video controls loop muted playsinline>
-          <source src="../assets/dungeon-clash/clip2-combo-buffer-hitstun.mp4" type="video/mp4">
-          Your browser does not support HTML5 video.
-        </video>
-        <figcaption>3-hit neutral combo, Anim-Notify input buffering, and dynamic hit stun (Week 6/7 clip).</figcaption>
+        <figcaption>Visual frame-data authoring via Montage Animation Notifies.</figcaption>
       </figure>
 
-      <h3>4. Dynamic Shared Camera &amp; Game Loop</h3>
-      <p><strong>Problem:</strong> Keep both fighters readable during high-speed knockbacks while suspending framing during KOs and persisting match stats across level transitions.</p>
-      <ul>
-        <li>Split <code>BP_CameraManager</code> and <code>BP_SharedCamera</code> to compute N-player centroid/spread (<code>MapRangeClamped</code> SpringArm zoom), gated by <code>StartCamera</code>/<code>StopCamera</code> hooks during KOs (highest-rated system at 4.46/5).</li>
-        <li>Built <code>BP_GameMode</code> stock/respawn logic, <code>BP_GameInstance</code> persistent match stats (KOs, Falls, Damage), and an artist-editable Spline Bat Horde hazard.</li>
-      </ul>
+      <h3>Dynamic Shared Camera &amp; Game Loop</h3>
+      <p>
+        We needed a camera that could track both players in the game consistently without wasting frames and going out of bounds.
+      </p>
+      <p>
+        That is why I split ownership between <code>BP_CameraManager</code> and <code>BP_SharedCamera</code> to compute an N-player centroid and <code>SpringArm</code> zoom via <code>MapRangeClamped</code>, gated by <code>StartCamera</code> and <code>StopCamera</code> hooks during knockouts&mdash;which ended up being our highest-rated system in playtesting (4.46/5). Alongside the camera, I built <code>BP_GameMode</code> for stock and respawn tracking, <code>BP_GameInstance</code> to carry KOs, falls, and damage across levels, and a spline-driven Bat Horde hazard that designers could reshape directly in the viewport.
+      </p>
       <figure>
-        <img src="../assets/dungeon-clash/image7-shared-camera-graph.png" alt="BP_SharedCamera Centroid, Zoom, and StartCamera/StopCamera Graph">
-        <figcaption><code>BP_SharedCamera</code> N-player framing and KO suspend hooks (PDF p. 62).</figcaption>
+        <img src="../assets/dungeon-clash/image7-shared-camera-graph.gif" alt="BP_SharedCamera Centroid, Zoom, and StartCamera/StopCamera Graph">
+        <figcaption><code>BP_SharedCamera</code> Camera always finding the middle point between the players.</figcaption>
       </figure>
     </section>
 
@@ -164,21 +179,26 @@
 
       <figure>
         <img src="../assets/dungeon-clash/image10-bug-triage-sheet.png" alt="Dungeon Clash Bug Reporting Triage Sheet">
-        <figcaption>Prioritized bug triage log tracked across packaged Week 5&ndash;8 builds (PDF p. 74).</figcaption>
+        <figcaption>Prioritized bug triage log tracked across packaged Week 5&ndash;8 builds.</figcaption>
       </figure>
     </section>
 
-<!-- 4. WHAT I'D REFACTOR -->
+<!-- 4. WHAT I'D DO DIFFERENTLY -->
     <section id="refactor">
-      <h2 class="section-divider">[ what i&rsquo;d refactor ]</h2>
-      <ol>
-        <li><strong>Data-Driven Attack Tables (<code>UDataTable</code> / <code>FStruct</code>):</strong> Move 10+ exposed Blueprint attack pins into Data Tables to eliminate <code>BP_Barbarian</code> contention and speed up balancing.</li>
-        <li><strong>Component / GAS Split &amp; Typed Notifies:</strong> Decouple hitbox, knockback, and hit-stun logic into Actor Components (or GAS) and replace string-checked Anim Notifies with strongly-typed <code>UAnimNotifyState</code> classes.</li>
-        <li><strong>C++ Base Classes for Core Math:</strong> Lift the knockback solver, shared camera math, and combo state machine into C++ base classes to eliminate binary merge risk and replace the <code>0.01s</code> camera timer with <code>SetActorTickEnabled</code>.</li>
-      </ol>
+      <h2 class="section-divider">[ looking back ]</h2>
+      <p>
+        This was my first ever time managing a team. It was a good experience for me but there were a lot of things I learnt which I would like to implement the next time.
+      </p>
+      <p>
+        I would move attack definitions off exposed Blueprint pins and into <code>UDataTable</code> structs to stop merge contention on <code>BP_Barbarian</code> and make balancing way faster for designers.
+      </p>
+      <p>
+        I would also split hitboxes, knockback, and hit-stun into independent Actor Components (or GAS) and swap our string-checked Animation Notifies for strongly-typed <code>UAnimNotifyState</code> classes. I did not know about these systems at that time.
+      </p>
+      <p>
+        I would also try to implement certain systems such as knockback, shared camera maths and combo state machine into C++ base classes to reduce merge risks and increase performance.
+      </p>
     </section>
-
-  </main>
 
 <footer>
     <p><a href="../index.html">&larr; back to portfolio</a></p>
